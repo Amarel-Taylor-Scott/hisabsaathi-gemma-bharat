@@ -1,0 +1,26 @@
+{
+  "competition_slug": "gemma-for-bharat-gd-go-c-jis-university-2026",
+  "kernel_ref": "taylorsamarel/hisabsaathi-grounded-mixed-language-kirana-ledger",
+  "kernel_url": "https://www.kaggle.com/code/taylorsamarel/hisabsaathi-grounded-mixed-language-kirana-ledger",
+  "kernel_version": 3,
+  "pushed_at": "2026-07-12T01:24:13-04:00",
+  "visibility": "private",
+  "accelerator": "CPU",
+  "internet": false,
+  "model_source": "google/gemma-3/transformers/gemma-3-1b-it/1",
+  "source_dataset": "taylorsamarel/hisabsaathi-source-build-window",
+  "notebook_sha256": "44382b55b3d86635d7c3358845e49edb618e439c963eefecdc485df78ab9c50d",
+  "kernel_metadata_sha256": "3c14809398a8be6a968559aab30380a3d013746c04553327d7550953f16b821d",
+  "status_at_receipt": "COMPLETE",
+  "execution_status": "completed_with_case_failures",
+  "result_summary": {
+    "cases_attempted": 3,
+    "pipeline_passed": 0,
+    "extraction_generations_passed": 2,
+    "extraction_generations_failed": 1,
+    "extraction_validation_passed": 0
+  },
+  "run_receipt_sha256": "038c975dd739c6b5f3dd1ee94fba90026b1a5f3e7a27c5b00d550361565a5e66",
+  "metrics_sha256": "d73082f711c9f276ef64e71cb365fcfd954f33bcd5a3f1aa21832e0b08e38492",
+  "evidence_state": "platform_execution_complete_failed_cases"
+}

@@ -1,0 +1,17 @@
+{
+  "competition_slug": "gemma-for-bharat-gd-go-c-jis-university-2026",
+  "kernel_ref": "taylorsamarel/hisabsaathi-grounded-mixed-language-kirana-ledger",
+  "kernel_url": "https://www.kaggle.com/code/taylorsamarel/hisabsaathi-grounded-mixed-language-kirana-ledger",
+  "kernel_version": 4,
+  "pushed_at": "2026-07-12T01:45:06-04:00",
+  "visibility": "private",
+  "accelerator": "CPU",
+  "internet": false,
+  "model_source": "google/gemma-3/transformers/gemma-3-4b-it/1",
+  "source_dataset": "taylorsamarel/hisabsaathi-source-build-window",
+  "selected_case_ids": ["HS-001", "HS-003"],
+  "notebook_sha256": "47ea28f634dbe2769f90f6135263fcf968b8fc519b3c4cb32132682f9ef5cac7",
+  "kernel_metadata_sha256": "a7edee7c8d65a4b1da9c2a62b175d22abaf78e06e16704a328b446e4b039b9df",
+  "status_at_receipt": "RUNNING",
+  "evidence_state": "platform_push_confirmed_execution_pending"
+}

@@ -14,11 +14,14 @@ This build targets:
 
 - Track: Build With Gemma
 - Focus area: Productivity and Daily Life
-- Executed primary inference engine: `google/gemma-3/transformers/gemma-3-1b-it/1`
+- Required execution target: `google/gemma-3/transformers/gemma-3-4b-it/1`
   on an offline CPU notebook. Live quota inspection at build start showed the
   account's GPU allocation exhausted until 2026-07-18, while CPU remained
-  available. The 1B choice is deliberate for reproducibility and low-resource
-  deployment; 4B may be described only as an unexecuted optional upgrade.
+  available. A completed three-case Kaggle 1B run produced zero pipeline passes;
+  a local 4B HS-001 run completed the canonical pipeline in 59.532 seconds but
+  missed an expected reorder fact. The 4B target uses `torch_dtype="auto"`.
+  Local evidence must not be presented as a Kaggle 4B result; that requires a
+  completed platform receipt.
 - Required deliverables: working demo, public code/notebook, Kaggle writeup,
   cover image, public or unlisted YouTube video of at most three minutes, and a
   public project link.

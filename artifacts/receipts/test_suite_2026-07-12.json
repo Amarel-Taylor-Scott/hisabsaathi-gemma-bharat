@@ -1,0 +1,15 @@
+{
+  "receipt_version": "1.0",
+  "environment": "fresh temporary uv virtual environment",
+  "python": "3.11.15",
+  "install_command": "uv pip install --python <temporary-venv>/bin/python -e .[dev]",
+  "test_command": "python -m pytest -W error -q",
+  "tests_collected": 96,
+  "tests_passed": 96,
+  "tests_failed": 0,
+  "result": "passed",
+  "notes": [
+    "The temporary environment was removed after verification.",
+    "This receipt covers deterministic/unit contracts; real model results have separate receipts."
+  ]
+}

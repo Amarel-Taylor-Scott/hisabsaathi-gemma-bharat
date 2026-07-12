@@ -93,8 +93,8 @@ and does not rewrite v4.
 
 ## Remaining human steps
 
-1. Confirm that the participant satisfies the competition's student-eligibility
-   requirement and that the team/rules declarations are accurate.
+1. Student eligibility was confirmed by the participant on 2026-07-12. Recheck
+   that the remaining team/rules declarations are accurate before submission.
 2. Use the verified public repository URL above in the Kaggle Project Link
    field.
 3. Make the Kaggle notebook public, attach it to the Writeup, and verify the v5

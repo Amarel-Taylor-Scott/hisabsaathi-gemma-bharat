@@ -41,5 +41,6 @@ This build targets:
 - Project license: MIT License. Gemma and third-party dependencies remain under
   their own terms.
 
-Human gate still requiring confirmation: the participant satisfies the event's
-student eligibility requirement.
+Operator declaration recorded 2026-07-12: the participant confirmed that they
+satisfy the event's student-eligibility requirement. This records the user's
+declaration; it is not independent eligibility verification.

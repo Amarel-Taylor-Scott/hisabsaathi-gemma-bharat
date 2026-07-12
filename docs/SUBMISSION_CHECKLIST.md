@@ -5,7 +5,7 @@ buffer. Saving a draft is not submission.
 
 ## Human eligibility and rules
 
-- [ ] Participant confirms student eligibility.
+- [x] Participant confirmed student eligibility on 2026-07-12.
 - [ ] Team size is 1–4 and no prohibited cross-team sharing occurred.
 - [ ] All submitted project artifacts were created inside the official build window.
 - [ ] Only one final entry is selected.

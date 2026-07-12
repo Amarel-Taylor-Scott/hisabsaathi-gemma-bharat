@@ -1,0 +1,132 @@
+[{"stream_name":"stderr","time":7.4717080639999995,"data":"0.00s - Debugger warning: It seems that frozen modules are being used, which may\n"}
+,{"stream_name":"stderr","time":7.471771706,"data":"0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off\n"}
+,{"stream_name":"stderr","time":7.471780112,"data":"0.00s - to python to disable frozen modules.\n"}
+,{"stream_name":"stderr","time":7.471783829,"data":"0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.\n"}
+,{"stream_name":"stderr","time":8.203522544,"data":"0.00s - Debugger warning: It seems that frozen modules are being used, which may\n"}
+,{"stream_name":"stderr","time":8.203559058,"data":"0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off\n"}
+,{"stream_name":"stderr","time":8.203565626,"data":"0.00s - to python to disable frozen modules.\n"}
+,{"stream_name":"stderr","time":8.203570978,"data":"0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.\n"}
+,{"stream_name":"stdout","time":27.91090228,"data":"Imported canonical package: /kaggle/input/hisabsaathi-source-build-window/src/hisabsaathi/__init__.py\n"}
+,{"stream_name":"stdout","time":27.910964978,"data":"Frozen fixture SHA-256: 585bedd9260867b50734f4db9ca2c17990791ec3a2ad65a08ac96e4de9e8c2cb\n"}
+,{"stream_name":"stdout","time":27.968891766,"data":"Discovered required model: /kaggle/input/models/google/gemma-3/transformers/gemma-3-4b-it/1\n"}
+,{"stream_name":"stdout","time":27.968954529,"data":"Model config SHA-256: 9059f680f4dbd1957f35cb44b9fdd6948f4792db7a7a35ee353ea42e68adf7ff\n"}
+,{"stream_name":"stdout","time":44.302942918,"data":"Loaded Gemma3ForConditionalGeneration on CPU in 15.384788s\n"}
+,{"stream_name":"stdout","time":44.303010254,"data":"\n"}
+,{"stream_name":"stdout","time":44.303019461,"data":"--- HS-001: Ordinary English closing note ---\n"}
+,{"stream_name":"stdout","time":894.231320657,"data":"pipeline=passed selected_gold_checks=29/33 run_id=hs_fb9f11a26b076e75b357\n"}
+,{"stream_name":"stdout","time":894.231422704,"data":"\n"}
+,{"stream_name":"stdout","time":894.231431798,"data":"--- HS-003: Banglish sale, customer credit, and reorder quantity ---\n"}
+,{"stream_name":"stdout","time":1717.465555137,"data":"pipeline=passed selected_gold_checks=29/33 run_id=hs_351cc1ddb481a21db97e\n"}
+,{"stream_name":"stdout","time":1717.527005543,"data":"\n"}
+,{"stream_name":"stdout","time":1717.527034969,"data":"Canonical v2 artifact packet written regardless of pass/fail:\n"}
+,{"stream_name":"stdout","time":1717.527041936,"data":"- /kaggle/working/hisabsaathi_case_results.json (36811 bytes, sha256=c1c2aa8cf1b064857ac89114b28d0c4c444afd696eaed583f7ebe050986d1528)\n"}
+,{"stream_name":"stdout","time":1717.527049261,"data":"- /kaggle/working/hisabsaathi_generation_events.json (8468 bytes, sha256=e934f5a8ecfc948eca5da1001b457fe5bf6cbea92e35ea7567ef3eac37ef3636)\n"}
+,{"stream_name":"stdout","time":1717.52705542,"data":"- /kaggle/working/hisabsaathi_metrics.json (2979 bytes, sha256=c702c86788f651c9e7ffe521cbca53f0f8f3b1a50ceaadb48836aff8df00746e)\n"}
+,{"stream_name":"stdout","time":1717.527061439,"data":"- /kaggle/working/hisabsaathi_demo.html (40392 bytes, sha256=d502a3f98631654aa815d3a8d84bf6ef1eff94f08cd77d8ce664c088ccd8dca1)\n"}
+,{"stream_name":"stdout","time":1717.527067628,"data":"- /kaggle/working/hisabsaathi_run_receipt.json (3004 bytes, sha256=b72e1be7aa313314289a67b915c366a1ffcc9109a21d5cff20f68c1d3aebc189)\n"}
+,{"stream_name":"stdout","time":1717.527071606,"data":"{\n"}
+,{"stream_name":"stdout","time":1717.527075258,"data":"  \"case_total_latencies_seconds\": [\n"}
+,{"stream_name":"stdout","time":1717.527079275,"data":"    {\n"}
+,{"stream_name":"stdout","time":1717.527095564,"data":"      \"id\": \"HS-001\",\n"}
+,{"stream_name":"stdout","time":1717.527099438,"data":"      \"seconds\": 850.524804\n"}
+,{"stream_name":"stdout","time":1717.527102648,"data":"    },\n"}
+,{"stream_name":"stdout","time":1717.52710574,"data":"    {\n"}
+,{"stream_name":"stdout","time":1717.52710859,"data":"      \"id\": \"HS-003\",\n"}
+,{"stream_name":"stdout","time":1717.52711171,"data":"      \"seconds\": 823.445852\n"}
+,{"stream_name":"stdout","time":1717.527114655,"data":"    }\n"}
+,{"stream_name":"stdout","time":1717.527117453,"data":"  ],\n"}
+,{"stream_name":"stdout","time":1717.527120438,"data":"  \"cases\": {\n"}
+,{"stream_name":"stdout","time":1717.527123431,"data":"    \"attempted\": 2,\n"}
+,{"stream_name":"stdout","time":1717.527126636,"data":"    \"not_reached\": 0,\n"}
+,{"stream_name":"stdout","time":1717.527129593,"data":"    \"pipeline_failed\": 0,\n"}
+,{"stream_name":"stdout","time":1717.527132579,"data":"    \"pipeline_pass_rate_over_attempted\": 1.0,\n"}
+,{"stream_name":"stdout","time":1717.527135688,"data":"    \"pipeline_passed\": 2,\n"}
+,{"stream_name":"stdout","time":1717.527138658,"data":"    \"planned\": 2\n"}
+,{"stream_name":"stdout","time":1717.527141615,"data":"  },\n"}
+,{"stream_name":"stdout","time":1717.527145154,"data":"  \"interpretation\": \"Stage pass means the named generation or combined canonical validation stage completed without raising. The selected gold checks are separate semantic comparisons, include explicitly named action heuristics, and do not constitute full-record exact match or complete prose-safety review. No field is populated by a fallback.\",\n"}
+,{"stream_name":"stdout","time":1717.527150378,"data":"  \"metrics_version\": \"2.0\",\n"}
+,{"stream_name":"stdout","time":1717.52715358,"data":"  \"model_load\": {\n"}
+,{"stream_name":"stdout","time":1717.527156613,"data":"    \"finished_utc\": \"2026-07-12T16:00:41.504690+00:00\",\n"}
+,{"stream_name":"stdout","time":1717.527159905,"data":"    \"latency_seconds\": 15.384788,\n"}
+,{"stream_name":"stdout","time":1717.52716354,"data":"    \"loaded_model_class\": \"Gemma3ForConditionalGeneration\",\n"}
+,{"stream_name":"stdout","time":1717.527166863,"data":"    \"loaded_tokenizer_class\": \"GemmaTokenizer\",\n"}
+,{"stream_name":"stdout","time":1717.527170138,"data":"    \"model_source\": \"google/gemma-3/transformers/gemma-3-4b-it/1\",\n"}
+,{"stream_name":"stdout","time":1717.527173378,"data":"    \"resolved_local_path\": \"/kaggle/input/models/google/gemma-3/transformers/gemma-3-4b-it/1\",\n"}
+,{"stream_name":"stdout","time":1717.52717673,"data":"    \"stage\": \"model_load\",\n"}
+,{"stream_name":"stdout","time":1717.527179796,"data":"    \"started_utc\": \"2026-07-12T16:00:26.119889+00:00\",\n"}
+,{"stream_name":"stdout","time":1717.527182964,"data":"    \"status\": \"passed\"\n"}
+,{"stream_name":"stdout","time":1717.527186103,"data":"  },\n"}
+,{"stream_name":"stdout","time":1717.527188975,"data":"  \"model_source\": \"google/gemma-3/transformers/gemma-3-4b-it/1\",\n"}
+,{"stream_name":"stdout","time":1717.527193248,"data":"  \"notebook_version\": \"hisabsaathi-canonical-kaggle-v2\",\n"}
+,{"stream_name":"stdout","time":1717.527196484,"data":"  \"selected_case_ids\": [\n"}
+,{"stream_name":"stdout","time":1717.527199636,"data":"    \"HS-001\",\n"}
+,{"stream_name":"stdout","time":1717.527202665,"data":"    \"HS-003\"\n"}
+,{"stream_name":"stdout","time":1717.527205651,"data":"  ],\n"}
+,{"stream_name":"stdout","time":1717.527208481,"data":"  \"selected_gold_checks\": {\n"}
+,{"stream_name":"stdout","time":1717.527211518,"data":"    \"cases_all_selected_checks_passed\": 0,\n"}
+,{"stream_name":"stdout","time":1717.52722505,"data":"    \"check_rate_over_evaluable_checks\": 0.8787878787878788,\n"}
+,{"stream_name":"stdout","time":1717.527228471,"data":"    \"checks_passed\": 58,\n"}
+,{"stream_name":"stdout","time":1717.527231591,"data":"    \"checks_total\": 66,\n"}
+,{"stream_name":"stdout","time":1717.527234581,"data":"    \"evaluable_cases\": 2,\n"}
+,{"stream_name":"stdout","time":1717.527237686,"data":"    \"pipeline_successful_cases\": 2\n"}
+,{"stream_name":"stdout","time":1717.527240696,"data":"  },\n"}
+,{"stream_name":"stdout","time":1717.527243528,"data":"  \"source_dataset\": \"taylorsamarel/hisabsaathi-source-build-window\",\n"}
+,{"stream_name":"stdout","time":1717.527247836,"data":"  \"stages\": {\n"}
+,{"stream_name":"stdout","time":1717.527252503,"data":"    \"action_generation\": {\n"}
+,{"stream_name":"stdout","time":1717.527255876,"data":"      \"attempted\": 2,\n"}
+,{"stream_name":"stdout","time":1717.52725891,"data":"      \"failed\": 0,\n"}
+,{"stream_name":"stdout","time":1717.527261888,"data":"      \"mean_measured_latency_seconds\": 474.028467,\n"}
+,{"stream_name":"stdout","time":1717.52726516,"data":"      \"measured_latencies_seconds\": [\n"}
+,{"stream_name":"stdout","time":1717.527268183,"data":"        468.465118,\n"}
+,{"stream_name":"stdout","time":1717.527271136,"data":"        479.591816\n"}
+,{"stream_name":"stdout","time":1717.527274108,"data":"      ],\n"}
+,{"stream_name":"stdout","time":1717.527277019,"data":"      \"not_reached\": 0,\n"}
+,{"stream_name":"stdout","time":1717.527280077,"data":"      \"pass_rate_over_attempted\": 1.0,\n"}
+,{"stream_name":"stdout","time":1717.527283153,"data":"      \"passed\": 2,\n"}
+,{"stream_name":"stdout","time":1717.527286078,"data":"      \"planned\": 2\n"}
+,{"stream_name":"stdout","time":1717.527289084,"data":"    },\n"}
+,{"stream_name":"stdout","time":1717.527291899,"data":"    \"action_validation_and_receipt\": {\n"}
+,{"stream_name":"stdout","time":1717.527294921,"data":"      \"attempted\": 2,\n"}
+,{"stream_name":"stdout","time":1717.527300715,"data":"      \"failed\": 0,\n"}
+,{"stream_name":"stdout","time":1717.527303866,"data":"      \"mean_measured_latency_seconds\": null,\n"}
+,{"stream_name":"stdout","time":1717.527307075,"data":"      \"measured_latencies_seconds\": [],\n"}
+,{"stream_name":"stdout","time":1717.527310117,"data":"      \"not_reached\": 0,\n"}
+,{"stream_name":"stdout","time":1717.527313156,"data":"      \"pass_rate_over_attempted\": 1.0,\n"}
+,{"stream_name":"stdout","time":1717.527316367,"data":"      \"passed\": 2,\n"}
+,{"stream_name":"stdout","time":1717.527319263,"data":"      \"planned\": 2\n"}
+,{"stream_name":"stdout","time":1717.527322183,"data":"    },\n"}
+,{"stream_name":"stdout","time":1717.527324984,"data":"    \"extraction_generation\": {\n"}
+,{"stream_name":"stdout","time":1717.527327959,"data":"      \"attempted\": 2,\n"}
+,{"stream_name":"stdout","time":1717.527330876,"data":"      \"failed\": 0,\n"}
+,{"stream_name":"stdout","time":1717.52733377,"data":"      \"mean_measured_latency_seconds\": 362.95402750000005,\n"}
+,{"stream_name":"stdout","time":1717.527336884,"data":"      \"measured_latencies_seconds\": [\n"}
+,{"stream_name":"stdout","time":1717.527340046,"data":"        382.056413,\n"}
+,{"stream_name":"stdout","time":1717.52734294,"data":"        343.851642\n"}
+,{"stream_name":"stdout","time":1717.5273459,"data":"      ],\n"}
+,{"stream_name":"stdout","time":1717.527348724,"data":"      \"not_reached\": 0,\n"}
+,{"stream_name":"stdout","time":1717.527351727,"data":"      \"pass_rate_over_attempted\": 1.0,\n"}
+,{"stream_name":"stdout","time":1717.527354764,"data":"      \"passed\": 2,\n"}
+,{"stream_name":"stdout","time":1717.52736077,"data":"      \"planned\": 2\n"}
+,{"stream_name":"stdout","time":1717.527364408,"data":"    },\n"}
+,{"stream_name":"stdout","time":1717.527368713,"data":"    \"extraction_validation_and_ledger\": {\n"}
+,{"stream_name":"stdout","time":1717.527373244,"data":"      \"attempted\": 2,\n"}
+,{"stream_name":"stdout","time":1717.52737778,"data":"      \"failed\": 0,\n"}
+,{"stream_name":"stdout","time":1717.527384166,"data":"      \"mean_measured_latency_seconds\": null,\n"}
+,{"stream_name":"stdout","time":1717.527387748,"data":"      \"measured_latencies_seconds\": [],\n"}
+,{"stream_name":"stdout","time":1717.527390758,"data":"      \"not_reached\": 0,\n"}
+,{"stream_name":"stdout","time":1717.527393809,"data":"      \"pass_rate_over_attempted\": 1.0,\n"}
+,{"stream_name":"stdout","time":1717.527396779,"data":"      \"passed\": 2,\n"}
+,{"stream_name":"stdout","time":1717.527399724,"data":"      \"planned\": 2\n"}
+,{"stream_name":"stdout","time":1717.527402703,"data":"    }\n"}
+,{"stream_name":"stdout","time":1717.527405724,"data":"  },\n"}
+,{"stream_name":"stdout","time":1717.527408615,"data":"  \"status\": \"completed_pipeline_passed_without_all_selected_gold_checks\"\n"}
+,{"stream_name":"stdout","time":1717.527412088,"data":"}\n"}
+,{"stream_name":"stderr","time":1722.516527013,"data":"/usr/local/lib/python3.12/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":1722.516564886,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":1722.707608228,"data":"/usr/local/lib/python3.12/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":1722.707639608,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":1723.534132787,"data":"[NbConvertApp] Converting notebook __notebook__.ipynb to notebook\n"}
+,{"stream_name":"stderr","time":1723.950794703,"data":"[NbConvertApp] Writing 86390 bytes to __notebook__.ipynb\n"}
+,{"stream_name":"stderr","time":1727.141739394,"data":"[NbConvertApp] Converting notebook __notebook__.ipynb to html\n"}
+,{"stream_name":"stderr","time":1728.38943759,"data":"[NbConvertApp] Writing 492302 bytes to __results__.html\n"}
+]

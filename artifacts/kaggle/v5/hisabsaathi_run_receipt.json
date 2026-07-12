@@ -1,0 +1,68 @@
+{
+  "all_selected_cases_pass_selected_gold_checks": false,
+  "all_selected_cases_pipeline_passed": true,
+  "artifact_sha256": {
+    "hisabsaathi_case_results.json": "e8aecdaba74e90d22fd67d8f00014e837f6514f4ea6a0e3c93ccb3cbdc42132b",
+    "hisabsaathi_demo.html": "5c949822d1553454ecc7c065c4361332eef1d111ec0206b1eb7c20bf00347a47",
+    "hisabsaathi_generation_events.json": "6f3e5903e7bed9596fafd43f642fbc50f0828b38029425a53fe6ac4ece6eadb5",
+    "hisabsaathi_metrics.json": "5d552437e564db1fe83e5cabff69ae1239f83d604a2cfaaf09308bb5a78f7e67"
+  },
+  "bootstrap_error": null,
+  "finished_utc": "2026-07-12T06:43:39.335224+00:00",
+  "kernel_ref": "taylorsamarel/hisabsaathi-grounded-mixed-language-kirana-ledger",
+  "model": {
+    "config_sha256": "9059f680f4dbd1957f35cb44b9fdd6948f4792db7a7a35ee353ea42e68adf7ff",
+    "device": "cpu",
+    "generation_caps": {
+      "action_cards": 384,
+      "extraction": 768
+    },
+    "load_event": {
+      "finished_utc": "2026-07-12T06:19:35.091015+00:00",
+      "latency_seconds": 15.784732,
+      "loaded_model_class": "Gemma3ForConditionalGeneration",
+      "loaded_tokenizer_class": "GemmaTokenizer",
+      "model_source": "google/gemma-3/transformers/gemma-3-4b-it/1",
+      "resolved_local_path": "/kaggle/input/models/google/gemma-3/transformers/gemma-3-4b-it/1",
+      "stage": "model_load",
+      "started_utc": "2026-07-12T06:19:19.306267+00:00",
+      "status": "passed"
+    },
+    "local_files_only": true,
+    "model_source": "google/gemma-3/transformers/gemma-3-4b-it/1",
+    "resolved_local_path": "/kaggle/input/models/google/gemma-3/transformers/gemma-3-4b-it/1",
+    "torch_dtype": "auto"
+  },
+  "notebook_version": "hisabsaathi-canonical-kaggle-v2",
+  "receipt_version": "hisabsaathi-kaggle-run-v2",
+  "runtime": {
+    "cpu_threads": 4,
+    "internet_enabled_by_kernel_metadata": false,
+    "platform": "Linux-6.12.90+-x86_64-with-glibc2.35",
+    "python": "3.12.13",
+    "torch": "2.10.0+cpu",
+    "transformers": "5.0.0"
+  },
+  "selected_case_ids": [
+    "HS-001",
+    "HS-003"
+  ],
+  "source": {
+    "dataset": "taylorsamarel/hisabsaathi-source-build-window",
+    "dataset_root": "/kaggle/input/hisabsaathi-source-build-window",
+    "evaluation_tree_sha256": "eb2e2a026bb9d10ccc383d38871bbc187ea03fe0f4f78e74dc77c2262eea86ea",
+    "fixture_case_count": 12,
+    "fixtures_path": "/kaggle/input/hisabsaathi-source-build-window/evaluation/fixtures.json",
+    "fixtures_sha256": "585bedd9260867b50734f4db9ca2c17990791ec3a2ad65a08ac96e4de9e8c2cb",
+    "imported_package_path": "/kaggle/input/hisabsaathi-source-build-window/src/hisabsaathi/__init__.py",
+    "layout": "direct_directories",
+    "source_tree_sha256": "c4de3fccbc9d22bef8eb2906e073d4bd171965d0e1a85fd97e4b1b0c35b2ef8a"
+  },
+  "started_utc": "2026-07-12T06:18:57.953579+00:00",
+  "status": "completed_pipeline_passed_without_all_selected_gold_checks",
+  "successful_content_run_ids": [
+    "hs_fb9f11a26b076e75b357",
+    "hs_351cc1ddb481a21db97e"
+  ],
+  "total_wall_seconds": 1481.381713
+}

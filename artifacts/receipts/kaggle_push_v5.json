@@ -1,0 +1,90 @@
+{
+  "competition_slug": "gemma-for-bharat-gd-go-c-jis-university-2026",
+  "kernel_ref": "taylorsamarel/hisabsaathi-grounded-mixed-language-kirana-ledger",
+  "kernel_url": "https://www.kaggle.com/code/taylorsamarel/hisabsaathi-grounded-mixed-language-kirana-ledger",
+  "kernel_version": 5,
+  "pushed_at": "2026-07-12T02:18:42-04:00",
+  "completed_utc": "2026-07-12T06:43:39.335224+00:00",
+  "downloaded_at": "2026-07-12T02:44:34-04:00",
+  "visibility": "private",
+  "accelerator": "CPU",
+  "internet": false,
+  "model_source": "google/gemma-3/transformers/gemma-3-4b-it/1",
+  "loaded_model_class": "Gemma3ForConditionalGeneration",
+  "model_config_sha256": "9059f680f4dbd1957f35cb44b9fdd6948f4792db7a7a35ee353ea42e68adf7ff",
+  "model_load_seconds": 15.784732,
+  "source_dataset": "taylorsamarel/hisabsaathi-source-build-window",
+  "source_tree_sha256": "c4de3fccbc9d22bef8eb2906e073d4bd171965d0e1a85fd97e4b1b0c35b2ef8a",
+  "uploaded_extraction_sha256": "1d05af45854445a4518296918cc4908a979c9c07e86fa0d8b73d89487eeb32b6",
+  "uploaded_extraction_hash_verified_by_redownload": true,
+  "fixtures_sha256": "585bedd9260867b50734f4db9ca2c17990791ec3a2ad65a08ac96e4de9e8c2cb",
+  "selected_case_ids": [
+    "HS-001",
+    "HS-003"
+  ],
+  "notebook_sha256": "47ea28f634dbe2769f90f6135263fcf968b8fc519b3c4cb32132682f9ef5cac7",
+  "kernel_metadata_sha256": "a7edee7c8d65a4b1da9c2a62b175d22abaf78e06e16704a328b446e4b039b9df",
+  "status_at_receipt": "COMPLETE",
+  "run_status": "completed_pipeline_passed_without_all_selected_gold_checks",
+  "total_wall_seconds": 1481.381713,
+  "cases": {
+    "attempted": 2,
+    "pipeline_passed": 2,
+    "pipeline_failed": 0,
+    "selected_checks_passed": 58,
+    "selected_checks_total": 66,
+    "hs_001": {
+      "pipeline_status": "passed",
+      "total_seconds": 738.885101,
+      "extraction_generation_seconds": 335.995707,
+      "action_generation_seconds": 402.886125,
+      "selected_checks_passed": 29,
+      "selected_checks_total": 33,
+      "cash_sales_inr": "2400",
+      "upi_sales_inr": "1650",
+      "expenses_inr": "300",
+      "gross_sales_inr": "4050",
+      "operating_balance_inr": "3750",
+      "guarded_action_cards": 5,
+      "run_id": "hs_fb9f11a26b076e75b357",
+      "failed_checks": [
+        "language_mode",
+        "transactions_semantic_multiset",
+        "stock_semantic_multiset",
+        "ledger.low_stock_items"
+      ]
+    },
+    "hs_003": {
+      "pipeline_status": "passed",
+      "total_seconds": 705.300887,
+      "extraction_generation_seconds": 292.744535,
+      "action_generation_seconds": 412.554073,
+      "selected_checks_passed": 29,
+      "selected_checks_total": 33,
+      "cash_sales_inr": "3100",
+      "upi_sales_inr": "2250",
+      "credit_sales_inr": "450",
+      "gross_sales_inr": "5800",
+      "known_customer_credit_inr": "450",
+      "guarded_action_cards": 3,
+      "run_id": "hs_351cc1ddb481a21db97e",
+      "failed_checks": [
+        "transactions_semantic_multiset",
+        "stock_semantic_multiset",
+        "credit_entries_semantic_multiset",
+        "ledger.low_stock_items"
+      ],
+      "known_language_limit": "One Bengali cash card mixed Bengali and Devanagari characters."
+    }
+  },
+  "downloaded_artifacts_sha256": {
+    "hisabsaathi_case_results.json": "e8aecdaba74e90d22fd67d8f00014e837f6514f4ea6a0e3c93ccb3cbdc42132b",
+    "hisabsaathi_demo.html": "5c949822d1553454ecc7c065c4361332eef1d111ec0206b1eb7c20bf00347a47",
+    "hisabsaathi_generation_events.json": "6f3e5903e7bed9596fafd43f642fbc50f0828b38029425a53fe6ac4ece6eadb5",
+    "hisabsaathi_metrics.json": "5d552437e564db1fe83e5cabff69ae1239f83d604a2cfaaf09308bb5a78f7e67",
+    "hisabsaathi_run_receipt.json": "3a447d4c162e4b0e204a7e428d4beb8441f990ab5f82f44521b641c4f7b721ae"
+  },
+  "receipt_internal_hashes_verified": true,
+  "change_under_test": "Drop only a stock-shaped transaction that exactly duplicates an already-present stock record on every field except id.",
+  "evidence_state": "platform_execution_downloaded_and_hash_verified"
+}

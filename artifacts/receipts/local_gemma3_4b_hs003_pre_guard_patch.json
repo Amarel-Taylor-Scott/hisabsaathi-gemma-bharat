@@ -1,0 +1,17 @@
+{
+  "case_id": "HS-003",
+  "model_source": "google/gemma-3/transformers/gemma-3-4b-it/1",
+  "status": "failed",
+  "seconds": 59.704,
+  "error": "NumericInventionError: card 'C-001' contains numeric claims without matching value_refs: 1",
+  "raw_generations": [
+    {
+      "stage": "extraction",
+      "raw": "{\"schema_version\":\"1.0\",\"business_date\":null,\"language_mode\":\"banglish\",\"transactions\":[{\"id\":\"TX-001\",\"kind\":\"sale\",\"channel\":\"cash\",\"amount_inr\":\"3100.00\",\"note\":\"Aaj cash sale\",\"source_span\":{\"start\":3,\"end\":17}},{\"id\":\"TX-002\",\"kind\":\"upi\",\"channel\":\"upi\",\"amount_inr\":\"2250.00\",\"note\":\"UPI\",\"source_span\":{\"start\":20,\"end\":27}},{\"id\":\"TX-003\",\"kind\":\"expense\",\"channel\":\"customer_owes\",\"amount_inr\":\"450.00\",\"note\":\"Customer-A ke baki te 450 takar maal dilam\",\"source_span\":{\"start\":33,\"end\":63}}],\"stock\":[{\"id\":\"ST-001\",\"item\":\"tray\",\"quantity\":\"2.00\",\"unit\":null,\"state\":\"remaining\",\"source_span\":{\"start\":67,\"end\":73}},{\"id\":\"ST-002\",\"item\":\"tray\",\"quantity\":\"5.00\",\"unit\":null,\"state\":\"received\",\"source_span\":{\"start\":77,\"end\":85}}],\"credit_entries\":[{\"id\":\"CR-001\",\"party_alias\":\"Customer-A\",\"direction\":\"customer_owes\",\"amount_inr\":\"450.00\",\"source_span\":{\"start\":33,\"end\":63}}],\"ambiguities\":[],\"ignored_instructions\":[]}"
+    },
+    {
+      "stage": "action_cards",
+      "raw": "{\"schema_version\":\"1.0\",\"cards\":[\n  {\n    \"id\":\"C-001\",\n    \"title\":\"নकद বিক্রয় ৩,১০০\",\n    \"body\":\"নकद বিক্রয় হিসেবে ৩,১০০ টাকা গ্রহণ করা হয়েছে। fact:<TX-001>.amount_inr\",\n    \"priority\":\"high\",\n    \"fact_ids\":[\"TX-001\"],\n    \"value_refs\":[]\n  },\n  {\n    \"id\":\"C-002\",\n    \"title\":\"UPI বিক্রয় ২,২৫০\",\n    \"body\":\"UPI এর মাধ্যমে ২,২৫০ টাকা বিক্রয় করা হয়েছে। fact:<TX-002>.amount_inr\",\n    \"priority\":\"high\",\n    \"fact_ids\":[\"TX-002\"],\n    \"value_refs\":[]\n  },\n  {\n    \"id\":\"C-003\",\n    \"title\":\"ক্রেডিট বিক্রয় ৪৫০\",\n    \"body\":\"ক্রেডিট বিক্রয় হিসেবে ৪৫০ টাকা গ্রহণ করা হয়েছে। fact:<TX-003>.amount_inr\",\n    \"priority\":\"high\",\n    \"fact_ids\":[\"TX-003\"],\n    \"value_refs\":[]\n  },\n  {\n    \"id\":\"Q-001\",\n    \"title\":\"অজানা চ্যানেল খরচ\",\n    \"body\":\"অজানা চ্যানেল থেকে কত খরচ হয়েছে?\",\n    \"priority\":\"medium\",\n    \"fact_ids\":[\"unknown_channel_expenses_inr\"],\n    \"value_refs\":[]\n  }\n]}"
+    }
+  ]
+}

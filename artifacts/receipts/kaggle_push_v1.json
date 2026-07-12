@@ -1,0 +1,13 @@
+{
+  "competition_slug": "gemma-for-bharat-gd-go-c-jis-university-2026",
+  "kernel_ref": "taylorsamarel/hisabsaathi-grounded-mixed-language-kirana-ledger",
+  "kernel_url": "https://www.kaggle.com/code/taylorsamarel/hisabsaathi-grounded-mixed-language-kirana-ledger",
+  "kernel_version": 1,
+  "pushed_at": "2026-07-12T00:47:47-04:00",
+  "visibility": "private",
+  "accelerator": "CPU",
+  "internet": false,
+  "model_source": "google/gemma-3/transformers/gemma-3-1b-it/1",
+  "status_at_receipt": "RUNNING",
+  "evidence_state": "platform_push_confirmed_execution_pending"
+}

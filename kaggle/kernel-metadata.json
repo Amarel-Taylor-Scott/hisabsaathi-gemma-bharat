@@ -1,0 +1,20 @@
+{
+  "id": "taylorsamarel/hisabsaathi-grounded-mixed-language-kirana-ledger",
+  "title": "HisabSaathi: Grounded Mixed-Language Kirana Ledger",
+  "code_file": "hisabsaathi_kaggle.ipynb",
+  "language": "python",
+  "kernel_type": "notebook",
+  "is_private": false,
+  "enable_gpu": false,
+  "enable_internet": false,
+  "dataset_sources": [
+    "taylorsamarel/hisabsaathi-source-build-window"
+  ],
+  "competition_sources": [
+    "gemma-for-bharat-gd-go-c-jis-university-2026"
+  ],
+  "kernel_sources": [],
+  "model_sources": [
+    "google/gemma-3/transformers/gemma-3-4b-it/1"
+  ]
+}

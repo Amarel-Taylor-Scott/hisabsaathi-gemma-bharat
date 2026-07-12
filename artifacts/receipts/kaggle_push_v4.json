@@ -1,0 +1,67 @@
+{
+  "competition_slug": "gemma-for-bharat-gd-go-c-jis-university-2026",
+  "kernel_ref": "taylorsamarel/hisabsaathi-grounded-mixed-language-kirana-ledger",
+  "kernel_url": "https://www.kaggle.com/code/taylorsamarel/hisabsaathi-grounded-mixed-language-kirana-ledger",
+  "kernel_version": 4,
+  "pushed_at": "2026-07-12T01:45:06-04:00",
+  "completed_utc": "2026-07-12T06:07:47.372595+00:00",
+  "downloaded_at": "2026-07-12T02:11:41-04:00",
+  "visibility": "private",
+  "accelerator": "CPU",
+  "internet": false,
+  "model_source": "google/gemma-3/transformers/gemma-3-4b-it/1",
+  "loaded_model_class": "Gemma3ForConditionalGeneration",
+  "model_load_seconds": 16.987122,
+  "source_dataset": "taylorsamarel/hisabsaathi-source-build-window",
+  "source_tree_sha256": "6427861bb4178d96c6961556d79b32b9e64e33bd86c6aeb72010c669ceffde52",
+  "fixtures_sha256": "585bedd9260867b50734f4db9ca2c17990791ec3a2ad65a08ac96e4de9e8c2cb",
+  "selected_case_ids": [
+    "HS-001",
+    "HS-003"
+  ],
+  "notebook_sha256": "47ea28f634dbe2769f90f6135263fcf968b8fc519b3c4cb32132682f9ef5cac7",
+  "kernel_metadata_sha256": "a7edee7c8d65a4b1da9c2a62b175d22abaf78e06e16704a328b446e4b039b9df",
+  "status_at_receipt": "COMPLETE",
+  "run_status": "completed_with_case_failures",
+  "total_wall_seconds": 1215.826252,
+  "cases": {
+    "attempted": 2,
+    "pipeline_passed": 1,
+    "pipeline_failed": 1,
+    "selected_checks_passed": 29,
+    "selected_checks_total": 33,
+    "hs_001": {
+      "pipeline_status": "failed",
+      "extraction_generation_seconds": 370.442772,
+      "failure_type": "SchemaValidationError",
+      "failure_summary": "Gemma duplicated two stock-shaped records inside transactions; strict validation rejected the first extra record. No ledger or action cards were substituted."
+    },
+    "hs_003": {
+      "pipeline_status": "passed",
+      "total_seconds": 802.62457,
+      "extraction_generation_seconds": 335.856534,
+      "action_generation_seconds": 466.76504,
+      "selected_checks_passed": 29,
+      "selected_checks_total": 33,
+      "cash_sales_inr": "3100",
+      "upi_sales_inr": "2250",
+      "credit_sales_inr": "450",
+      "gross_sales_inr": "5800",
+      "guarded_action_cards": 3,
+      "known_limitations": [
+        "The stock item was labeled 'tray' rather than 'dim'.",
+        "The incoming-stock phrase was classified as received rather than reorder_requested.",
+        "Three semantic-record checks and the low-stock-item check failed."
+      ]
+    }
+  },
+  "downloaded_artifacts_sha256": {
+    "hisabsaathi_case_results.json": "382e64eb75c7d359e5f401eeddb179d0230bbfb100d02f5c06fe3a653b0ca38b",
+    "hisabsaathi_demo.html": "6cecd5768d8c196f555ca1136db177e3d6f1b1daf9b48aee59b0e528a6ba29e4",
+    "hisabsaathi_generation_events.json": "887aa49a8eeba749f3a34e8723bd7757eedbeb40a0a858279c876d09e51c8a9d",
+    "hisabsaathi_metrics.json": "5071d71a2730f2e900390105d7994f6403cdd5ae667b2edd0448674ee397f570",
+    "hisabsaathi_run_receipt.json": "9f2f10986e3948a7937b57c85686159838e8a318d3d3407ed672d3756b1bf6f0"
+  },
+  "receipt_internal_hashes_verified": true,
+  "evidence_state": "platform_execution_downloaded_and_hash_verified"
+}

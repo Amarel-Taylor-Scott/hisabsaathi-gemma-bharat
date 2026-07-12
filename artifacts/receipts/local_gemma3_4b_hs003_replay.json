@@ -1,0 +1,28 @@
+{
+  "receipt_version": "1.0",
+  "case_id": "HS-003",
+  "model_source": "google/gemma-3/transformers/gemma-3-4b-it/1",
+  "evidence_state": "same_executed_model_generations_replayed_through_current_deterministic_guards",
+  "fresh_end_to_end_timing_claim": false,
+  "source_generation_artifact": "local_gemma3_4b_hs003_pre_guard_patch.json",
+  "source_generation_artifact_sha256": "3d0c4c28efb19947410b90a307a27ecf13d955aaca9bfd17c4ab2cac27d2dc0c",
+  "original_run_seconds": 59.704,
+  "original_failure": "Visible machine reference text was parsed as a numeric claim before the bounded presentation normalizer was hardened.",
+  "current_replay_status": "passed",
+  "current_replay_results": {
+    "gross_sales_inr": "5800",
+    "known_customer_credit_inr": "450",
+    "guarded_card_count": 3,
+    "run_id": "hs_4e5f834490ebada885f8",
+    "note_sha256": "fadba128b61ff8ccb9d36a299adb0713ad9be37ad6a2d85016c2303d0e311468",
+    "extraction_sha256": "ef33e9e28c600fec36a55332c33765855b4f3bdf25e2dc68dbebc28efff641a6",
+    "ledger_sha256": "2c5fd1edd0068968a9fd65f8ad148ae05cdba8d3087e6817e76d039da3858e8e",
+    "actions_sha256": "3c13f46d1d107e7a6f36f55e78bc5b9baee888df21992c0560848919802fd84f",
+    "run_sha256": "4e5f834490ebada885f8a0032f206aaf955985d8dd635d61567780ffd38da1af"
+  },
+  "known_semantic_limitations": [
+    "The model labeled the stock item as tray rather than Dim.",
+    "The incoming-stock phrase was classified as received rather than reorder_requested.",
+    "The replay proves compatibility of the captured generations with the current guards, not a new model invocation."
+  ]
+}

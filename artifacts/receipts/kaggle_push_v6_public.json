@@ -1,0 +1,44 @@
+{
+  "receipt_version": "1.1",
+  "competition_slug": "gemma-for-bharat-gd-go-c-jis-university-2026",
+  "kernel_ref": "taylorsamarel/hisabsaathi-grounded-mixed-language-kirana-ledger",
+  "kernel_url": "https://www.kaggle.com/code/taylorsamarel/hisabsaathi-grounded-mixed-language-kirana-ledger",
+  "kernel_version": 6,
+  "pushed_at": "2026-07-12T12:00:06-04:00",
+  "visibility": "public",
+  "status_at_receipt": "COMPLETE",
+  "notebook_sha256": "47ea28f634dbe2769f90f6135263fcf968b8fc519b3c4cb32132682f9ef5cac7",
+  "kernel_metadata_sha256": "38648dce436dde30057959159ef9945d65aca1e5c958195eb943bd1d558a9fbd",
+  "code_change_from_v5": false,
+  "publication_change": "is_private true to false",
+  "anonymous_http_status": 200,
+  "ordinary_public_kernel_search_found": true,
+  "completed_utc": "2026-07-12T16:28:35.539156+00:00",
+  "harvested_output_directory": "artifacts/kaggle/v6",
+  "execution": {
+    "model_source": "google/gemma-3/transformers/gemma-3-4b-it/1",
+    "loaded_model_class": "Gemma3ForConditionalGeneration",
+    "device": "cpu",
+    "internet_enabled": false,
+    "total_wall_seconds": 1708.110156,
+    "pipeline_passed_cases": 2,
+    "attempted_cases": 2,
+    "selected_checks_passed": 58,
+    "selected_checks_total": 66
+  },
+  "downloaded_sha256": {
+    "hisabsaathi-grounded-mixed-language-kirana-ledger.log": "c453a28c598b4b82c662126d43271337fa92699078a481220bc1d27caa6d0936",
+    "hisabsaathi_case_results.json": "c1c2aa8cf1b064857ac89114b28d0c4c444afd696eaed583f7ebe050986d1528",
+    "hisabsaathi_demo.html": "d502a3f98631654aa815d3a8d84bf6ef1eff94f08cd77d8ce664c088ccd8dca1",
+    "hisabsaathi_generation_events.json": "e934f5a8ecfc948eca5da1001b457fe5bf6cbea92e35ea7567ef3eac37ef3636",
+    "hisabsaathi_metrics.json": "c702c86788f651c9e7ffe521cbca53f0f8f3b1a50ceaadb48836aff8df00746e",
+    "hisabsaathi_run_receipt.json": "b72e1be7aa313314289a67b915c366a1ffcc9109a21d5cff20f68c1d3aebc189"
+  },
+  "semantic_comparison_to_v5": {
+    "method": "canonical JSON comparison after removing notebook-version, timestamp, latency, run-id, duration, and hash fields",
+    "files_compared": 4,
+    "nonvolatile_differences": 0,
+    "result": "replicated"
+  },
+  "evidence_boundary": "Public v6 independently replicated v5's two pipeline passes and 58/66 selected checks. Timings, run IDs, timestamps, artifact hashes, and notebook version differ. Receipt-bound video and prose remain pinned to v5's exact 1481.381713-second run; v6 is additional public replication evidence."
+}

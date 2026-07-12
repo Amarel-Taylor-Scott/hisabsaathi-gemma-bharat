@@ -1,0 +1,29 @@
+{
+  "receipt_version": "1.0",
+  "case_id": "HS-001",
+  "model_source": "google/gemma-3/transformers/gemma-3-4b-it/1",
+  "environment": "local CUDA proof run",
+  "status": "passed",
+  "wall_seconds_including_model_load": 59.532,
+  "full_private_receipt_sha256": "1c6e8f8410f6ae6f3b00e24001c894b9a187014eb3835c7224ad5e90a0260a9d",
+  "results": {
+    "gross_sales_inr": "4050",
+    "expenses_inr": "300",
+    "operating_balance_inr": "3750",
+    "guarded_card_count": 5,
+    "all_arithmetic_checks_passed": true
+  },
+  "pipeline_receipt": {
+    "run_id": "hs_071152477f8761d6b9d1",
+    "note_sha256": "79ceb31871910f25ae0edcdb49970129040df7e016d7db6817d71fedb71a1dc2",
+    "extraction_sha256": "02891f3c56b896886b1b5d86fdf5b5400a404240ea28849f65de516e97cc524a",
+    "ledger_sha256": "65149ca6b782932a05ce13f17d64226778f8c570c40725559dfa62cfccb05e52",
+    "actions_sha256": "38fb7d33b258b90ce835ac7eea8905e91527375891ec8d0057fed22f41ef5f37",
+    "run_sha256": "071152477f8761d6b9d1871f33b1a83df26b4398e54791733d94c521e0ac6fa4"
+  },
+  "known_limitations": [
+    "This is local evidence, not a Kaggle platform result.",
+    "The model did not classify the explicit rice low-stock phrase as reorder_requested.",
+    "Operating balance is a recorded-note subtotal, not profit or cash on hand."
+  ]
+}

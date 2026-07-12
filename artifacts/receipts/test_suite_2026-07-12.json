@@ -1,0 +1,15 @@
+{
+  "receipt_version": "1.0",
+  "environment": "fresh project uv virtual environment",
+  "python": "3.12.13",
+  "install_command": "uv run --python 3.12 --extra dev pytest -W error -q tests/test_extraction.py",
+  "test_command": "uv run --python 3.12 pytest -W error -q",
+  "tests_collected": 106,
+  "tests_passed": 106,
+  "tests_failed": 0,
+  "result": "passed",
+  "notes": [
+    "The first targeted command created the project .venv from the declared package and dev extra.",
+    "This receipt covers deterministic/unit contracts; real model results have separate receipts."
+  ]
+}

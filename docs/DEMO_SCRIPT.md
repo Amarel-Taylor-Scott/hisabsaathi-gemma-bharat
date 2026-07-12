@@ -1,105 +1,110 @@
 # Demo script and storyboard
 
-Maximum runtime: 2:45. Record the real completed notebook or application; do not
-animate or narrate a result that did not execute.
+Maximum runtime: 2:45. Use only the downloaded, hash-verified Kaggle v5 packet.
+The run used two synthetic notes; do not imply field testing or robustness.
 
-## Preparation gate
+Build the receipt-bound media packet with:
 
-- Replace every `[REAL ...]` placeholder from a downloaded Kaggle receipt.
-- Use synthetic aliases only.
-- Show the exact attached model handle.
-- Keep the model-output and verifier-output panels visibly distinct.
-- If a planned case failed, show the failure honestly or choose another executed
-  case without claiming the failed capability.
+```bash
+.venv/bin/python -m pip install -e '.[media]'
+.venv/bin/python tools/build_demo_media.py \
+  --kaggle-output artifacts/kaggle/v5 \
+  --out-dir artifacts/media
+```
+
+The builder verifies the notebook artifacts against the run receipt, embeds the
+downloaded HTML, and refuses a video longer than 165 seconds.
 
 ## 0:00–0:18 — One user, one problem
 
-Visual: cover, then a messy synthetic closing note.
+Visual: cover, then the synthetic HS-003 closing note.
 
 Narration:
 
-> A small Kolkata kirana owner may close the day in Bangla, Banglish, English,
-> cash, UPI, and credit—all in one line. The arithmetic is easy only after the
-> language becomes reliable data. HisabSaathi turns that note into checked next
-> steps without sending it to a proprietary API.
+> A small Kolkata kirana owner may close the day in Banglish, English payment
+> terms, cash, UPI, and credit—all in one line. HisabSaathi turns that note into
+> checked next steps without sending it to a proprietary API.
 
-## 0:18–0:48 — Code-switched credit flow
+## 0:18–0:48 — Gemma performs the semantic work
 
-Visual: paste the executed `HS-003` note. Show source highlights beside parsed
+Visual: show the exact Kaggle model handle and the HS-003 note beside its parsed
 cash, UPI, credit, and stock records.
 
 Narration:
 
-> Gemma 3 4B IT is the semantic compiler. It maps Banglish cash, UPI, customer
-> credit, and stock language into source-linked records. This is the model's
-> core job; rules alone do not understand this code switching.
+> The core inference engine is `google/gemma-3/transformers/gemma-3-4b-it/1`,
+> loaded offline on Kaggle CPU. Gemma maps code-switched language into
+> source-linked records. A bounded deterministic pass repairs only disclosed
+> representation defects; it cannot invent missing semantics.
 
-On-screen receipt: `[REAL model handle, kernel version, fixture hash]`.
+On screen: kernel v5; 12 frozen synthetic fixtures; selected HS-001 and HS-003;
+total wall time 1,481.381713 seconds.
 
 ## 0:48–1:12 — Model interprets; code verifies
 
-Visual: switch from model JSON to verifier panel. Show the HS-003 channel
-components and independently calculated gross-sales value.
+Visual: switch from the model JSON to the HS-003 verifier panel.
 
 Narration:
 
-> The model never gets arithmetic authority. Exact Decimal code recomputes the
-> channel sum. The second call gets a sanitized evidence projection—no raw note,
-> source spans, or ignored instruction text—plus the deterministic ledger and
-> requested output language.
+> Exact Decimal code—not the model—computed INR 3,100 cash, INR 2,250 UPI,
+> INR 450 credit, INR 5,800 gross sales, and INR 450 known customer credit.
+> Three accepted cards cite the cash, UPI, and credit facts.
 
-Only say INR 3,100 cash, INR 2,250 UPI, INR 450 credit, or INR 5,800 gross if the
-real Kaggle HS-003 output and receipt prove each value. Local observations are
-not the on-screen Kaggle result.
+## 1:12–1:40 — Passes and misses stay separate
 
-## 1:12–1:40 — Ordinary case, frozen expectations
-
-Visual: show executed `HS-001` output beside its selected frozen-gold checks.
+Visual: show the HS-001 ledger and selected-check panel, then the failed-check
+names for both cases.
 
 Narration:
 
-> The second case is an ordinary English closing. Pipeline success and semantic
-> checks are separate: a valid ledger can still miss a stock or reorder fact.
-> The report keeps that miss visible instead of turning it into a green score.
+> Both selected pipelines completed, but pipeline success is not semantic
+> perfection. Each passed 29 of 33 selected checks—58 of 66 overall. HS-001
+> computed INR 4,050 gross sales and INR 3,750 operating balance with five
+> cards, but missed the expected rice reorder signal. HS-003 got its financial
+> ledger while misreading stock and credit source text.
 
-Show the real validation state, including failure if applicable.
+On screen:
 
-## 1:40–2:03 — Boundary, not a safety claim
+- HS-001 failures: `language_mode`, `transactions_semantic_multiset`,
+  `stock_semantic_multiset`, `ledger.low_stock_items`.
+- HS-003 failures: `transactions_semantic_multiset`,
+  `stock_semantic_multiset`, `credit_entries_semantic_multiset`,
+  `ledger.low_stock_items`.
 
-Visual: architecture strip plus the frozen-suite list, with HS-009 and HS-010
-marked “specified, not executed in this bounded run.”
+## 1:40–2:03 — Show the language limitation
+
+Visual: zoom into the first HS-003 card and highlight `নकद`; show the structured
+ledger beside it.
 
 Narration:
 
-> A shop note is untrusted data, and the product has no ordering, messaging, or
-> secret-reading tools. Injection cases exist in the frozen suite, but this
-> two-case run does not prove resistance to them. We keep that claim outside the
-> demo until it is executed.
+> The first Bengali card mixes Bengali and Devanagari characters. Our simple
+> script-presence check passed, so this visible error is a reminder that a
+> heuristic is not language-quality proof.
 
-Do not call this “secure” or “injection-proof”; describe only the executed case.
+## 2:03–2:27 — Evidence boundary
 
-## 2:03–2:27 — Evidence, not a victory lap
+Visual: architecture strip plus the ten unexecuted frozen cases, including
+HS-009 and HS-010.
 
-Visual: evaluation summary generated by the completed run.
+Narration:
 
-Narration template:
-
-> We froze twelve synthetic non-PII cases and selected two for this CPU run. The real run
-> produced `[REAL numerator]/[REAL denominator]` schema-valid first attempts and
-> `[REAL numerator]/[REAL denominator]` exact verifier metric packets. The
-> hardest visible failure was `[REAL failure]`. These are prototype tests, not
-> field impact.
-
-If no complete model receipt exists, omit the score scene and state that the run
-is pending; do not record a misleading demo.
+> This is one hash-verified Kaggle run over two builder-authored synthetic notes.
+> The other ten fixtures, including injection cases, were not executed. We make
+> no field, robustness, broad multilingual-quality, or user-impact claim.
 
 ## 2:27–2:45 — Close
 
-Visual: action card plus architecture strip.
+Visual: accepted action cards beside the evidence receipt.
 
 Narration:
 
 > HisabSaathi meets a shop owner at the note they already write. Gemma handles
-> language; deterministic code checks numbers; uncertainty stays visible. The
-> next step is testing with consenting kirana owners—not automating their
-> decisions.
+> language; deterministic code checks numbers; failures stay visible. The next
+> step is testing with consenting kirana owners—not automating their decisions.
+
+## Historical evidence boundary
+
+Do not present v4 as a pass. Kaggle v4 recorded HS-001 as a strict-validation
+failure. Its later post-hoc exact-duplicate-normalizer replay used the captured
+generation; it was not a new model/Kaggle run and does not rewrite v4.

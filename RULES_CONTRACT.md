@@ -14,14 +14,22 @@ This build targets:
 
 - Track: Build With Gemma
 - Focus area: Productivity and Daily Life
-- Required execution target: `google/gemma-3/transformers/gemma-3-4b-it/1`
-  on an offline CPU notebook. Live quota inspection at build start showed the
-  account's GPU allocation exhausted until 2026-07-18, while CPU remained
-  available. A completed three-case Kaggle 1B run produced zero pipeline passes;
-  a local 4B HS-001 run completed the canonical pipeline in 59.532 seconds but
-  missed an expected reorder fact. The 4B target uses `torch_dtype="auto"`.
-  Local evidence must not be presented as a Kaggle 4B result; that requires a
-  completed platform receipt.
+- Executed model: `google/gemma-3/transformers/gemma-3-4b-it/1`, loaded as
+  `Gemma3ForConditionalGeneration` with `torch_dtype="auto"` on an offline
+  Kaggle CPU notebook. The downloaded, hash-verified v5 packet records 2/2
+  pipeline passes, 58/66 selected checks (29/33 per case), and 1,481.381713
+  seconds total wall time. These are two synthetic-case results only, not field,
+  robustness, multilingual-generalization, or impact evidence.
+- Known v5 failures: HS-001 failed `language_mode`,
+  `transactions_semantic_multiset`, `stock_semantic_multiset`, and
+  `ledger.low_stock_items`; HS-003 failed `transactions_semantic_multiset`,
+  `stock_semantic_multiset`, `credit_entries_semantic_multiset`, and
+  `ledger.low_stock_items`. HS-003 also produced one Bengali card containing
+  mixed Bengali and Devanagari characters.
+- Evidence separation: Kaggle v4's HS-001 strict-validation failure remains a
+  historical failure. Its post-hoc normalizer replay is not a new model or
+  platform run. Local 4B probes and the failed Kaggle 1B baseline also remain
+  separately labeled.
 - Required deliverables: working demo, public code/notebook, Kaggle writeup,
   cover image, public or unlisted YouTube video of at most three minutes, and a
   public project link.
@@ -30,7 +38,8 @@ This build targets:
   proprietary model may not substitute for it.
 - Prior-work constraint: substantial project work must not predate the formal
   24-hour build window.
-- Publication target: MIT License.
+- Project license: MIT License. Gemma and third-party dependencies remain under
+  their own terms.
 
 Human gate still requiring confirmation: the participant satisfies the event's
 student eligibility requirement.

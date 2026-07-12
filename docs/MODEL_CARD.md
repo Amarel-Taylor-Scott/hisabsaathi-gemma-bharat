@@ -10,11 +10,12 @@ It does not fine-tune or claim ownership of Gemma.
 - Family: Gemma 3
 - Variant: 4B instruction-tuned
 - Exact Kaggle attachment: `google/gemma-3/transformers/gemma-3-4b-it/1`
-- Intended executed environment: Kaggle Notebook, offline CPU
+- Executed environment: Kaggle Notebook v5, offline CPU
 - Load dtype: `torch_dtype="auto"`
 - Product roles: mixed-language semantic compilation and evidence-citing
   action-card rendering
-- Current result state: pending Kaggle 4B execution receipt
+- Current result state: downloaded and hash-verified Kaggle v5 receipt; 2/2
+  selected pipelines passed and 58/66 selected checks passed
 
 Google's official [Gemma 3 model card](https://ai.google.dev/gemma/docs/core/model_card_3)
 describes the family as open-weight, multilingual, and available in multiple
@@ -34,15 +35,44 @@ A local 4B probe then completed the canonical HS-001 pipeline in 59.532 seconds.
 The [local receipt](../artifacts/receipts/local_gemma3_4b_hs001_summary.json) proves that
 this checkpoint can load and finish that case in the recorded local environment.
 It is not a Kaggle receipt or a full correctness result: the extraction omitted
-the expected rice reorder record. The evidence supports making 4B the next
-execution target, while strict validation, bounded generation, exact source
-spans, and deterministic arithmetic continue to constrain its authority.
+the expected rice reorder record. That evidence supported selecting 4B for the
+platform run; it is not pooled with the platform result.
 
 A second captured local 4B extraction for HS-003 passed the bounded normalizer
 and produced the correct financial ledger: cash INR 3,100, UPI INR 2,250,
 credit INR 450, and gross sales INR 5,800. Its stock labels remained imperfect.
-This capture informs the two-case Kaggle selection but is not a completed
-Kaggle or full semantic-gold result.
+This capture informed the two-case Kaggle selection but is not itself a Kaggle
+or full semantic-gold result.
+
+## Measured Kaggle v5 result
+
+The exact attachment `google/gemma-3/transformers/gemma-3-4b-it/1` loaded as
+`Gemma3ForConditionalGeneration` with `torch_dtype="auto"` and completed both
+selected synthetic cases on offline CPU. Total wall time was 1,481.381713
+seconds. Both canonical pipelines passed; selected-check agreement was 58/66,
+or 29/33 for each case.
+
+- HS-001 ledger: INR 2,400 cash sales, INR 1,650 UPI sales, INR 300 expenses,
+  INR 4,050 gross sales, and INR 3,750 operating balance. Five cards covered
+  rice stock, soap stock, cash sales, UPI sales, and cash expenses. Failures:
+  `language_mode`, `transactions_semantic_multiset`,
+  `stock_semantic_multiset`, and `ledger.low_stock_items`.
+- HS-003 ledger: INR 3,100 cash, INR 2,250 UPI, INR 450 credit, INR 5,800 gross
+  sales, and INR 450 known customer credit. Three cards covered cash, UPI, and
+  credit. Failures: `transactions_semantic_multiset`,
+  `stock_semantic_multiset`, `credit_entries_semantic_multiset`, and
+  `ledger.low_stock_items`. Stock labels/states were incorrect, and the first
+  Bengali card mixed Bengali and Devanagari characters (`নकद`).
+
+Pipeline pass includes the disclosed bounded deterministic normalizers; it is
+not a claim that raw model output matched all gold semantics. This result covers
+only two builder-authored synthetic notes and does not establish field quality,
+robustness, injection resistance, multilingual generalization, or impact.
+
+Kaggle v4 is retained as historical evidence: HS-001 failed strict validation
+after duplicate stock-shaped records. A later post-hoc replay of that same
+captured generation under the exact-duplicate rule is normalizer evidence, not
+a new model/Kaggle run and not a rewrite of v4.
 
 ## Deterministic normalization after Gemma
 
@@ -110,8 +140,9 @@ meanings remain failures or unknowns.
   required coverage as a failure.
 - Synthetic fixtures are small and authored by the builders; they cannot prove
   field generalization, accessibility, user trust, or impact.
-- CPU inference may be slow. One local HS-001 run took 59.532 seconds; Kaggle 4B
-  latency remains unmeasured.
+- CPU inference is slow in the measured platform route: Kaggle v5 took
+  1,481.381713 seconds for model load plus two selected pipelines. Per-case
+  totals were 738.885101 seconds for HS-001 and 705.300887 seconds for HS-003.
 
 ## Safety design
 
@@ -133,9 +164,10 @@ meanings remain failures or unknowns.
 
 The frozen suite contains twelve cases across ordinary, multilingual,
 arithmetic, ambiguity, and injection conditions. Metrics and claim gates are in
-[`EVALUATION_PROTOCOL.md`](EVALUATION_PROTOCOL.md). Local HS-001 and the failed
-Kaggle 1B baseline are route-selection evidence only. No 4B Kaggle accuracy,
-robustness, latency, or pass-rate claim is authorized until that run completes.
+[`EVALUATION_PROTOCOL.md`](EVALUATION_PROTOCOL.md). Kaggle v5 executed only
+HS-001 and HS-003; the other ten fixtures, including both injection cases, were
+not run. Local HS-001, local HS-003, Kaggle v4, and the failed Kaggle 1B baseline
+remain separately labeled evidence states.
 
 ## Licensing and attribution
 

@@ -36,8 +36,8 @@ HisabSaathi treats the note as a compilation task. Its contract produces:
 
 Profit claims, tax or lending advice, orders, customer contact, and silent
 correction are out of scope. No tool can perform those actions. The action
-prompt forbids overclaim, while a planned semantic evaluator—not the current
-numeric gate—must catch unsafe nonnumeric prose.
+prompt forbids overclaim, but the numeric gate does not catch every unsafe
+nonnumeric sentence; that remains a human-review boundary.
 
 ## Architecture
 
@@ -86,9 +86,10 @@ Gemma is the primary inference engine. Rules cannot reliably enumerate how
 combine. Gemma performs that semantic compilation and evidence-citing card
 generation. Without it, the core product does not work.
 
-The exact checkpoint required for the attached-model run is
-`google/gemma-3/transformers/gemma-3-4b-it/1`, targeted for offline Kaggle CPU
-with `torch_dtype="auto"`. GPU quota was unavailable, so we tested the smaller
+The executed checkpoint is
+`google/gemma-3/transformers/gemma-3-4b-it/1`, loaded as
+`Gemma3ForConditionalGeneration` on offline Kaggle CPU with
+`torch_dtype="auto"`. GPU quota was unavailable, so we tested the smaller
 1B route first. Its completed three-case Kaggle run produced zero pipeline
 passes: two extraction generations returned, one generation failed, and none
 passed extraction validation. A local 4B HS-001 probe then completed the full
@@ -97,12 +98,11 @@ balance of INR 3,750, five guarded cards, and receipt ID
 `hs_071152477f8761d6b9d1`. It still omitted the expected rice reorder fact. A
 captured local HS-003 extraction also passed normalization and produced the
 correct INR 3,100 cash, INR 2,250 UPI, INR 450 credit, and INR 5,800 gross-sales
-ledger, while its stock labels remained imperfect. These are local route-choice
-observations—not Kaggle 4B results or multilingual-quality proof. Short inputs,
-strict JSON, source spans, deterministic arithmetic, visible failure, and no
-proprietary API continue to bound the model.
+ledger, while its stock labels remained imperfect. Those are separately labeled
+local route-choice observations. The platform result below comes only from the
+downloaded, hash-verified Kaggle v5 packet.
 
-## Evaluation plan and current evidence
+## Evaluation and measured result
 
 We froze twelve synthetic, non-PII notes before seeing model results. They cover
 ordinary English and Bangla, Banglish and Hinglish code switching, customer
@@ -111,11 +111,25 @@ a deterministic component sum, a conflicting stated total, a refund outflow,
 received/sold/remaining stock observations, an unsupported old-credit
 collection, and two prompt injections.
 
-We will report strict JSON rate, schema validity, source-span validity,
-transaction/inventory/credit extraction F1, ambiguity and injection recall,
-exact deterministic metrics, unsupported amounts in prose, and a small human
-review of language clarity. Model extraction errors and verifier arithmetic bugs
-are counted separately.
+Kaggle v5 executed only HS-001 and HS-003. Both canonical pipelines completed
+in 1,481.381713 seconds total, and each passed 29/33 selected checks: 58/66
+overall. Pipeline pass includes model generation, bounded deterministic
+normalization, strict validation, Decimal ledger construction, action-card
+validation, and receipt construction; it is not exact semantic agreement or
+verbatim raw-model accuracy.
+
+HS-001 recorded INR 2,400 cash, INR 1,650 UPI, INR 300 expenses, INR 4,050 gross
+sales, and INR 3,750 operating balance. Its five cards covered rice stock, soap
+stock, cash sales, UPI sales, and cash expenses. It failed `language_mode`,
+`transactions_semantic_multiset`, `stock_semantic_multiset`, and
+`ledger.low_stock_items`; the expected rice reorder fact was absent.
+
+HS-003 recorded INR 3,100 cash, INR 2,250 UPI, INR 450 credit, INR 5,800 gross
+sales, and INR 450 known customer credit. Its three cards covered cash, UPI,
+and credit. It failed `transactions_semantic_multiset`,
+`stock_semantic_multiset`, `credit_entries_semantic_multiset`, and
+`ledger.low_stock_items`. Stock semantics were wrong, and the first Bengali
+card mixed Bengali and Devanagari characters (`নकद`).
 
 The current schema has no dedicated stated-total, refund subtype,
 old-credit-collection, completeness, or stock-reconciliation field. Those cases
@@ -125,12 +139,12 @@ observations. The requested output language is an action-stage prompt
 constraint, but the deterministic parser does not classify language adherence,
 so localized prose is evaluated rather than assumed.
 
-**Draft evidence boundary:** the attached Kaggle 4B run is pending. The failed
-Kaggle 1B baseline and local 4B probes explain model selection, but they do not
-authorize a 4B Kaggle pass rate, accuracy, multilingual-quality, robustness,
-latency, memory, or end-to-end success claim. Before submission, this paragraph
-must be replaced only with results from a completed 4B Kaggle kernel and linked
-receipt; failures must remain visible.
+This is a two-case synthetic prototype result. The other ten fixtures—including
+both injection cases—were not executed, so v5 does not establish robustness,
+broad multilingual quality, field reliability, or user impact. Kaggle v4's
+HS-001 strict-validation failure also remains historical evidence. A later
+post-hoc replay of that captured v4 generation through the exact-duplicate
+normalizer is not a new model/Kaggle run and does not rewrite v4.
 
 ## Why it matters
 
@@ -170,4 +184,8 @@ domain review.
 
 - [Competition](https://www.kaggle.com/competitions/gemma-for-bharat-gd-go-c-jis-university-2026)
 - [Gemma 3 model card](https://ai.google.dev/gemma/docs/core/model_card_3)
-- Public notebook, repository, video, cover, and execution receipt: **pending publication**
+- [Kaggle notebook](https://www.kaggle.com/code/taylorsamarel/hisabsaathi-grounded-mixed-language-kirana-ledger)
+- [Public source dataset](https://www.kaggle.com/datasets/taylorsamarel/hisabsaathi-source-build-window)
+
+The repository and YouTube URLs must be inserted only after their public
+visibility is verified.

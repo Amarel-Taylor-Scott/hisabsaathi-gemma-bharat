@@ -136,10 +136,11 @@ version and model ID; SHA-256 hashes of the note, validated extraction,
 deterministic ledger, and accepted cards; a combined run hash; and a derived run
 ID. Its verifier reconstructs those hashes to detect tampering.
 
-The planned Kaggle evaluation report must separately record the resolved model
-path, runtime/device, prompt and fixture hashes, validation states, latency,
-generation parameters, dependency versions, and aggregate numerators and
-denominators. Raw customer text and secrets must not be copied into a public
+The Kaggle v5 evaluation report records the resolved model path, runtime/device,
+prompt and fixture hashes, validation states, latency, generation parameters,
+dependency versions, and aggregate numerators and denominators. Its downloaded
+artifact hashes reconcile with the run receipt. Public reports use only the two
+synthetic notes; raw customer text and secrets must not be copied into a public
 report.
 
 ## Sequence
@@ -170,24 +171,41 @@ No GPT, Claude, Gemini API, or other proprietary inference service participates
 in the product runtime. Coding assistants may help author code as allowed by the
 competition, but they are not an inference dependency.
 
-## Runtime choice
+## Runtime choice and measured execution
 
-The Kaggle GPU quota was unavailable during the official build window, so the
-notebook targets offline CPU execution with Gemma 3 4B IT and
-`torch_dtype="auto"`. This route follows measured evidence: the completed
-Kaggle 1B run attempted three cases with zero pipeline passes, whereas a local
-4B HS-001 probe completed the canonical pipeline in 59.532 seconds. The local
-probe still missed the expected rice reorder record, so it establishes route
-feasibility—not full semantic correctness or Kaggle success. A captured local
-HS-003 extraction also produced the correct INR 5,800 financial ledger while
-retaining imperfect stock labels. HS-001 and HS-003 are therefore the bounded
-Kaggle 4B cases. Narrow prompts, a closed schema, bounded output, deterministic
-checks, and the frozen fixture suite continue to reduce the model's authority.
+The Kaggle GPU quota was unavailable during the official build window, so v5
+executed on offline CPU with `google/gemma-3/transformers/gemma-3-4b-it/1`,
+`Gemma3ForConditionalGeneration`, and `torch_dtype="auto"`. The run completed in
+1,481.381713 seconds. Both selected synthetic cases passed the canonical
+pipeline, but only 58/66 selected checks passed (29/33 for each case).
 
-## Current evidence boundary
+HS-001's verified ledger recorded INR 2,400 cash sales, INR 1,650 UPI sales,
+INR 300 expenses, INR 4,050 gross sales, and INR 3,750 operating balance. Its
+five cards covered rice stock, soap stock, cash sales, UPI sales, and expenses.
+It failed `language_mode`, `transactions_semantic_multiset`,
+`stock_semantic_multiset`, and `ledger.low_stock_items`.
 
-This architecture is an implementation contract, not an execution result.
-Kaggle 4B success, latency, memory, extraction accuracy, multilingual behavior,
-and end-to-end reproducibility remain unmeasured until that run finishes.
-Source grounding proves that a number occurs in a cited span; it cannot prove
-that Gemma assigned the span the correct semantic role or noticed every phrase.
+HS-003 recorded INR 3,100 cash, INR 2,250 UPI, INR 450 credit, INR 5,800 gross
+sales, and INR 450 known customer credit. Its three cards covered cash, UPI,
+and credit. It failed `transactions_semantic_multiset`,
+`stock_semantic_multiset`, `credit_entries_semantic_multiset`, and
+`ledger.low_stock_items`; the first Bengali card also mixed Bengali and
+Devanagari characters (`নकद`).
+
+The completed Kaggle 1B run remains a separate zero-pass baseline, and local 4B
+probes remain local. Kaggle v4 remains a 1/2 pipeline run: HS-001 failed strict
+validation after duplicate stock-shaped transactions. Replaying that captured
+generation through the later exact-duplicate normalizer is post-hoc normalizer
+evidence, not a new platform result and not a rewrite of v4.
+
+## Evidence boundary
+
+The v5 receipt proves one hash-verified Kaggle execution over two selected
+synthetic cases: 2/2 canonical pipeline passes, 58/66 selected checks, and the
+recorded runtime and outputs above. It does not prove raw model correctness—the
+canonical pipeline includes the disclosed deterministic normalizer—and it does
+not establish robustness, injection resistance, broad multilingual quality,
+field reliability, or user impact. The other ten frozen fixtures were not
+executed. Source grounding proves that a number occurs in a cited span; it
+cannot prove that Gemma assigned the span the correct semantic role or noticed
+every phrase.

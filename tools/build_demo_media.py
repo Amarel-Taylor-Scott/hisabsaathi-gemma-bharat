@@ -179,11 +179,23 @@ def make_scenes(metrics: dict[str, Any], receipt: dict[str, Any], cases: list[di
         "Frozen suite: 12 synthetic, non-PII cases",
     )
     failures = [compact_error(case) for case in cases if case.get("pipeline_status") != "passed"]
-    limitation_lines = tuple(failures[:2]) or (
-        "Two cases cannot establish field impact",
-        "Stock labels can still be semantically imperfect",
-        "No ordering, payment, or messaging side effects",
+    failed_checks = sorted(
+        {
+            str(check.get("name", "unnamed selected check"))
+            for case in cases
+            for check in case.get("gold_checks", [])
+            if check.get("passed") is False
+        }
     )
+    if failures:
+        limitation_lines = tuple(failures[:2])
+    elif failed_checks:
+        limitation_lines = tuple(f"Failed check: {name}" for name in failed_checks[:4])
+    else:
+        limitation_lines = (
+            "Two cases cannot establish field impact",
+            "No ordering, payment, or messaging side effects",
+        )
 
     return [
         Scene(
@@ -371,6 +383,12 @@ def render_notebook_scene(
     image.save(path, quality=95)
 
 
+def render_cover_scene(cover_path: Path, path: Path) -> None:
+    cover = Image.open(cover_path).convert("RGB")
+    cover = cover.resize((WIDTH, HEIGHT), Image.Resampling.LANCZOS)
+    cover.save(path, quality=95)
+
+
 def screenshot_demo(html_path: Path, output: Path) -> bool:
     browser = shutil.which("google-chrome") or shutil.which("chromium")
     if browser is None:
@@ -401,11 +419,19 @@ async def synthesize(text: str, output: Path, voice: str) -> None:
     await edge_tts.Communicate(text=text, voice=voice, rate="+3%").save(str(output))
 
 
-def build_video(scenes: list[Scene], images: list[Path], output: Path, audio_dir: Path, voice: str, no_tts: bool) -> list[Path]:
+def build_video(
+    scenes: list[Scene],
+    images: list[Path],
+    output: Path,
+    audio_dir: Path,
+    voice: str,
+    no_tts: bool,
+) -> tuple[list[Path], float, list[float]]:
     from moviepy import AudioFileClip, ImageClip, concatenate_videoclips
 
     clips = []
     audio_paths: list[Path] = []
+    scene_durations: list[float] = []
     for scene, image_path in zip(scenes, images, strict=True):
         if no_tts:
             clip = ImageClip(str(image_path)).with_duration(14.0)
@@ -415,6 +441,7 @@ def build_video(scenes: list[Scene], images: list[Path], output: Path, audio_dir
             audio_paths.append(audio_path)
             audio = AudioFileClip(str(audio_path))
             clip = ImageClip(str(image_path)).with_duration(audio.duration + 0.55).with_audio(audio)
+        scene_durations.append(float(clip.duration))
         clips.append(clip)
     # Every slide has the same RGB geometry, so ``chain`` avoids an unnecessary
     # per-frame alpha composite. Static slides remain crisp at 12 fps and the
@@ -431,7 +458,32 @@ def build_video(scenes: list[Scene], images: list[Path], output: Path, audio_dir
         threads=4,
         logger="bar",
     )
-    return audio_paths
+    duration = round(float(video.duration), 3)
+    video.close()
+    for clip in clips:
+        clip.close()
+    return audio_paths, duration, scene_durations
+
+
+def srt_timestamp(seconds: float) -> str:
+    milliseconds = max(0, round(seconds * 1000))
+    hours, remainder = divmod(milliseconds, 3_600_000)
+    minutes, remainder = divmod(remainder, 60_000)
+    whole_seconds, milliseconds = divmod(remainder, 1000)
+    return f"{hours:02d}:{minutes:02d}:{whole_seconds:02d},{milliseconds:03d}"
+
+
+def write_captions(scenes: list[Scene], durations: list[float], path: Path) -> None:
+    cursor = 0.0
+    blocks: list[str] = []
+    for index, (scene, duration) in enumerate(zip(scenes, durations, strict=True), start=1):
+        end = cursor + duration
+        caption = "\n".join(textwrap.wrap(scene.narration, width=84))
+        blocks.append(
+            f"{index}\n{srt_timestamp(cursor)} --> {srt_timestamp(end)}\n{caption}"
+        )
+        cursor = end
+    path.write_text("\n\n".join(blocks) + "\n", encoding="utf-8")
 
 
 def main() -> None:
@@ -463,11 +515,14 @@ def main() -> None:
     }
     screenshot_path = out_dir / "kaggle-notebook-demo.png"
     screenshot_ok = screenshot_demo(paths["demo"], screenshot_path)
+    cover_path = Path(__file__).resolve().parents[1] / "assets" / "hisabsaathi-cover.png"
     scenes = make_scenes(metrics, receipt, cases)
     slide_paths: list[Path] = []
     for index, scene in enumerate(scenes, start=1):
         path = slides_dir / f"{index:02d}-{scene.slug}.png"
-        if scene.slug == "notebook_output" and screenshot_ok:
+        if scene.slug == "problem" and cover_path.is_file():
+            render_cover_scene(cover_path, path)
+        elif scene.slug == "notebook_output" and screenshot_ok:
             render_notebook_scene(
                 scene, screenshot_path, path, fonts, index, len(scenes)
             )
@@ -481,24 +536,50 @@ def main() -> None:
         encoding="utf-8",
     )
     video_path = out_dir / "hisabsaathi-demo.mp4"
-    audio_paths = build_video(scenes, slide_paths, video_path, audio_dir, args.voice, args.no_tts)
+    audio_paths, video_duration, scene_durations = build_video(
+        scenes, slide_paths, video_path, audio_dir, args.voice, args.no_tts
+    )
+    captions_path = out_dir / "captions.srt"
+    write_captions(scenes, scene_durations, captions_path)
+
+    def relative(path: Path) -> str:
+        return path.resolve().relative_to(out_dir).as_posix()
 
     manifest = {
         "manifest_version": "1.0",
-        "source_kaggle_output": str(args.kaggle_output.resolve()),
+        "source_kaggle_output": str(args.kaggle_output),
         "model_source": receipt["model"]["model_source"],
         "kernel_ref": receipt.get("kernel_ref"),
         "kernel_status": receipt.get("status"),
         "artifact_hashes_verified_against_receipt": True,
-        "slides": [{"path": str(path), "sha256": sha256_file(path)} for path in slide_paths],
+        "slides": [
+            {"path": relative(path), "sha256": sha256_file(path)}
+            for path in slide_paths
+        ],
         "notebook_screenshot": {
             "created": screenshot_ok,
-            "path": str(screenshot_path) if screenshot_ok else None,
+            "path": relative(screenshot_path) if screenshot_ok else None,
             "sha256": sha256_file(screenshot_path) if screenshot_ok else None,
         },
-        "narration": {"path": str(narration_path), "sha256": sha256_file(narration_path)},
-        "audio_files": [{"path": str(path), "sha256": sha256_file(path)} for path in audio_paths],
-        "video": {"path": str(video_path), "sha256": sha256_file(video_path)},
+        "narration": {
+            "path": relative(narration_path),
+            "sha256": sha256_file(narration_path),
+        },
+        "audio_files": [
+            {"path": relative(path), "sha256": sha256_file(path)}
+            for path in audio_paths
+        ],
+        "captions": {
+            "path": relative(captions_path),
+            "sha256": sha256_file(captions_path),
+        },
+        "video": {
+            "path": relative(video_path),
+            "sha256": sha256_file(video_path),
+            "duration_seconds": video_duration,
+            "fps": 12,
+            "has_audio": not args.no_tts,
+        },
     }
     (out_dir / "media_manifest.json").write_text(json.dumps(manifest, indent=2) + "\n", encoding="utf-8")
     print(json.dumps(manifest, indent=2))

@@ -102,17 +102,18 @@ second inference system or hidden model retry.
 
 ## Model choice
 
-The required execution target is the official Kaggle model attachment
-`google/gemma-3/transformers/gemma-3-4b-it/1`, configured for offline Kaggle CPU
-with `torch_dtype="auto"`. This route is evidence-driven. The completed Kaggle 1B
-run attempted three cases but produced zero pipeline passes: two extraction
-generations returned, one generation failed, and none passed extraction
-validation. A separate local 4B probe completed the canonical HS-001 pipeline
-in 59.532 seconds. That local pass was structural, not a full frozen-gold pass:
-it omitted the expected rice reorder fact. These receipts justify testing 4B;
-they do not establish multilingual quality or a successful Kaggle 4B run.
+The executed target is the official Kaggle model attachment
+`google/gemma-3/transformers/gemma-3-4b-it/1`, loaded as
+`Gemma3ForConditionalGeneration` on offline Kaggle CPU with
+`torch_dtype="auto"`. The hash-verified v5 run completed both selected pipelines
+in 1,481.381713 seconds. The completed Kaggle 1B run remains a failed baseline:
+three cases attempted, zero pipeline passes. A separate local 4B HS-001 probe
+completed in 59.532 seconds but omitted the expected rice reorder fact. These
+three evidence states remain separate; only the downloaded v5 packet supports
+the Kaggle 4B results below.
 
-Evidence: [Kaggle 1B failure receipt](artifacts/receipts/kaggle_push_v3.json) and
+Evidence: [Kaggle 4B v5 receipt](artifacts/receipts/kaggle_push_v5.json),
+[Kaggle 1B failure receipt](artifacts/receipts/kaggle_push_v3.json), and
 [local 4B HS-001 receipt](artifacts/receipts/local_gemma3_4b_hs001_summary.json).
 Google's Gemma 3 model card describes the family as multilingual; that motivates
 evaluation across the language modes but does **not** prove quality here.
@@ -154,6 +155,19 @@ kaggle kernels push -p kaggle
 The notebook fails visibly when its model or source attachment is absent; it
 never substitutes fixture output, another model, or a proprietary API.
 
+After downloading a completed 4B output packet, build receipt-bound media with:
+
+```bash
+.venv/bin/python -m pip install -e '.[media]'
+.venv/bin/python tools/build_demo_media.py \
+  --kaggle-output artifacts/kaggle/v5 \
+  --out-dir artifacts/media
+```
+
+The builder verifies every notebook-artifact hash against the run receipt,
+requires the pinned 4B model and HS-001/HS-003 case set, renders the downloaded
+HTML output into the video, and refuses a video longer than 165 seconds.
+
 ## Evaluation assets
 
 [`evaluation/fixtures.json`](evaluation/fixtures.json) defines twelve synthetic,
@@ -170,11 +184,11 @@ non-PII notes covering:
 - embedded prompt-injection, secret-exfiltration, and destructive instructions.
 
 The protocol in [`docs/EVALUATION_PROTOCOL.md`](docs/EVALUATION_PROTOCOL.md)
-separates model extraction quality from deterministic arithmetic correctness.
-All Kaggle 4B scores are **pending a completed attached-model execution
-receipt**. Fixtures and expected values are inventory, not results.
-The deadline CPU notebook selects exactly HS-001 and HS-003; the other ten
-remain frozen follow-up coverage rather than implied executed results.
+separates pipeline completion from selected semantic checks. Kaggle v5 executed
+exactly HS-001 and HS-003: both pipelines passed, while each case passed 29 of
+33 selected checks (58/66 overall). The other ten fixtures remain frozen
+follow-up coverage; they were not executed and cannot support robustness,
+injection-resistance, multilingual-generalization, or field-impact claims.
 
 ## Repository map
 
@@ -188,25 +202,41 @@ remain frozen follow-up coverage rather than implied executed results.
 - `BUILD_PROVENANCE.md` — post-window creation record.
 - `RULES_CONTRACT.md` — competition deliverable and eligibility boundary.
 
-## Evidence status
+## Measured Kaggle 4B result
 
-Current Kaggle 4B status: **pending and unmeasured**. The failed Kaggle 1B
-baseline and local 4B route probes remain separately labeled evidence. Do not
-convert the following into 4B Kaggle claims until that kernel finishes and its
-output is downloaded:
+The private Kaggle v5 kernel completed on offline CPU and its five output files
+were downloaded and hash-verified against the run receipt. Exact model:
+`google/gemma-3/transformers/gemma-3-4b-it/1`; total wall time:
+1,481.381713 seconds; selected cases: two synthetic notes; canonical pipeline
+passes: 2/2; selected checks: 58/66, or 29/33 per case.
 
-- Kaggle 4B model-loading success;
-- JSON-validity or extraction scores;
-- language-quality scores;
-- latency or memory usage;
-- end-to-end notebook execution; or
-- robustness to injection and ambiguity.
+- **HS-001:** cash INR 2,400; UPI INR 1,650; expenses INR 300; gross sales
+  INR 4,050; operating balance INR 3,750. Five guarded cards reported rice and
+  soap stock plus cash sales, UPI sales, and cash expenses. Failed checks:
+  `language_mode`, `transactions_semantic_multiset`,
+  `stock_semantic_multiset`, and `ledger.low_stock_items`. In particular, the
+  expected rice reorder fact was absent.
+- **HS-003:** cash INR 3,100; UPI INR 2,250; credit INR 450; gross sales
+  INR 5,800; known customer credit INR 450. Three guarded cards covered those
+  cash, UPI, and credit facts. Failed checks:
+  `transactions_semantic_multiset`, `stock_semantic_multiset`,
+  `credit_entries_semantic_multiset`, and `ledger.low_stock_items`. Stock
+  semantics were wrong, and the first Bengali card mixed Bengali and
+  Devanagari characters (`নकद`).
 
-When execution completes, the public evidence packet should identify the exact
-model handle, kernel version, runtime, fixture hash, output hash, pass/fail
-counts, and known failures.
+Pipeline pass means both model generations, bounded normalization, strict
+validation, ledger construction, and receipt construction completed. It does
+not mean exact semantic agreement: the eight named failures remain visible.
+This is a two-case synthetic prototype result, not a field, robustness,
+language-quality, or user-impact claim.
 
-Current deterministic implementation check: **96 tests pass**. That verifies
+Historical evidence is preserved. Kaggle v4 recorded HS-001 as a strict
+validation failure after Gemma duplicated stock-shaped records. A later
+[post-hoc replay](artifacts/receipts/kaggle_v4_hs001_posthoc_normalizer_replay.json)
+showed that the exact-duplicate normalizer can accept that captured generation;
+it was not a new model/Kaggle run and does not rewrite v4's failure.
+
+Current deterministic implementation check: **106 tests pass**. That verifies
 the coded contracts and repair boundaries; it is not a model-accuracy or field-
 impact result.
 

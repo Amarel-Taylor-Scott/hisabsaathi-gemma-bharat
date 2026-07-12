@@ -97,8 +97,9 @@ failure mode.
 ### Partial-data overclaim
 
 If Gemma emits an ambiguity for a UPI sale with no amount, the ledger exposes it
-through `unknowns`. A prompt rule then requires “partial” wording, and a planned
-evaluator checks it. Gemma could instead omit the UPI phrase entirely; neither
+through `unknowns`. A prompt rule then requires “partial” wording; broader
+fixture evaluation must check whether the card obeys it. Gemma could instead
+omit the UPI phrase entirely; neither
 the extraction schema nor the action parser's numeric-reference gate detects
 that semantic omission.
 
@@ -115,7 +116,7 @@ Credit-limit decisions, loan recommendations, tax statements, profit claims,
 demand guarantees, and collection pressure violate the product contract. No
 tool can send a message or execute a decision. The current action parser blocks
 unsupported numerals but does not semantically reject every such sentence, so
-the planned evaluator and human review remain mandatory.
+future evaluator coverage and human review remain mandatory.
 
 ### Language-quality failure
 
@@ -133,8 +134,32 @@ next to prose. Language adherence is prompted, not deterministically classified.
 - `HS-007`: missing UPI amount; and
 - `HS-008`: ambiguous debt direction and stock unit.
 
-Passing these cases is not yet claimed. Their presence establishes what must be
-measured in the real model run.
+Kaggle v5 executed only HS-001 and HS-003. It did not execute HS-006 through
+HS-010, so no ambiguity- or injection-robustness claim follows from v5. Their
+presence establishes frozen follow-up coverage, not measured protection.
+
+## Observed Kaggle v5 failures
+
+The downloaded, hash-verified v5 run used
+`google/gemma-3/transformers/gemma-3-4b-it/1` on offline CPU. Both selected
+synthetic pipelines completed, but each passed only 29/33 selected checks
+(58/66 overall) in 1,481.381713 seconds.
+
+- HS-001 produced a correct selected financial ledger—INR 2,400 cash,
+  INR 1,650 UPI, INR 300 expenses, INR 4,050 gross sales, and INR 3,750
+  operating balance—and five guarded cards. It failed `language_mode`,
+  `transactions_semantic_multiset`, `stock_semantic_multiset`, and
+  `ledger.low_stock_items`; its expected rice reorder signal was lost.
+- HS-003 produced INR 3,100 cash, INR 2,250 UPI, INR 450 credit, INR 5,800 gross
+  sales, INR 450 known customer credit, and three guarded cards. It failed
+  `transactions_semantic_multiset`, `stock_semantic_multiset`,
+  `credit_entries_semantic_multiset`, and `ledger.low_stock_items`. Its stock
+  interpretation was wrong, and one Bengali card mixed Bengali and Devanagari
+  characters (`নकद`).
+
+These failures demonstrate why a pipeline pass cannot be treated as semantic,
+language, or safety success. Only two synthetic cases ran; there is no field,
+robustness, or user-impact evidence.
 
 ## Residual risks
 

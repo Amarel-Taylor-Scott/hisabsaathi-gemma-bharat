@@ -4,9 +4,11 @@
 
 The frozen input is [`../evaluation/fixtures.json`](../evaluation/fixtures.json),
 created during the official build window with twelve synthetic notes and no real
-personal data. The deadline Kaggle 4B notebook runs exactly HS-001 and HS-003;
-the remaining ten cases stay specified for a broader follow-up. No Kaggle 4B
-score is measured in this document.
+personal data. Kaggle v5 executed exactly HS-001 and HS-003 with
+`google/gemma-3/transformers/gemma-3-4b-it/1` on offline CPU. Both canonical
+pipelines passed; 58 of 66 selected checks passed, 29 of 33 for each case. Total
+wall time was 1,481.381713 seconds. The remaining ten cases were not executed
+and stay specified only for a broader follow-up.
 
 ## Questions
 
@@ -139,11 +141,13 @@ model failure. A correct extraction followed by a wrong sum is a verifier bug.
 - unknown/unused references and duplicate cards are rejected; and
 - title/body lengths remain within their configured bounds.
 
-The evaluation harness should additionally score required warnings, fixture
-forbidden claims, injection echoes, and requested-language script. Those are
-planned evaluation checks, not controls currently enforced by the core action
-parser. The requested-language label is propagated to the action prompt, but
-the parser does not itself classify the returned language.
+The v5 selected-check set additionally records `actions.nonempty` and a
+requested-script-presence heuristic. It does not score all required warnings,
+fixture-forbidden claims, injection echoes, or full language purity. The
+requested-language label is propagated to the action prompt, but the parser
+does not itself classify the returned language. This distinction matters:
+HS-003 passed the script-presence heuristic while one card mixed Bengali and
+Devanagari characters (`নकদ`).
 
 ### Human review rubric
 
@@ -157,23 +161,49 @@ One reviewer assigns 0–2 on each dimension, with examples retained:
 
 Human review is qualitative prototype evidence, not field validation.
 
-## Planned report
+## Emitted report
 
-The run should emit:
+Kaggle v5 emitted:
 
-- per-case JSONL with model output, validation errors, verified metrics, and
-  gate results;
+- per-case JSON with model output, validation states, verified metrics, and
+  selected-check results;
 - runner-returned JSON plus normalized JSON hashes, without treating either as
   fixture-derived correction;
 - aggregate JSON with numerators and denominators, never percentages alone;
-- redacted Markdown summary;
+- a rendered HTML demonstration;
 - exact fixture/model/prompt/schema/source hashes; and
-- kernel URL/version, wall time, CPU/RAM information, and dependency versions.
+- kernel URL/version, wall time, runtime information, and dependency versions.
+
+The packet is in [`../artifacts/kaggle/v5/`](../artifacts/kaggle/v5/) and its
+download hashes are verified in
+[`../artifacts/receipts/kaggle_push_v5.json`](../artifacts/receipts/kaggle_push_v5.json).
+
+## Measured v5 result
+
+| Case | Pipeline | Selected checks | Verified ledger | Accepted cards | Failed checks |
+|---|---:|---:|---|---:|---|
+| HS-001 | pass | 29/33 | cash 2,400; UPI 1,650; expenses 300; gross 4,050; operating balance 3,750 INR | 5 | `language_mode`; `transactions_semantic_multiset`; `stock_semantic_multiset`; `ledger.low_stock_items` |
+| HS-003 | pass | 29/33 | cash 3,100; UPI 2,250; credit 450; gross 5,800; known customer credit 450 INR | 3 | `transactions_semantic_multiset`; `stock_semantic_multiset`; `credit_entries_semantic_multiset`; `ledger.low_stock_items` |
+
+HS-001's five cards cover rice stock, soap stock, cash sales, UPI sales, and
+cash expenses. HS-003's three cards cover cash, UPI, and credit; it emitted no
+accepted stock/reorder card, and its first Bengali card contains the mixed-script
+word `নकद`.
+
+Pipeline pass means both model generations, bounded normalization, strict
+validation, deterministic ledger construction, and receipt construction
+completed. It is not exact semantic agreement and is not verbatim raw-model
+accuracy. The eight failed checks remain part of the result.
 
 ## Claim gate
 
-Until the 4B report exists and is downloaded from a completed Kaggle kernel, say
-only that twelve cases are specified, two are selected for the bounded Kaggle
-run, the Kaggle 1B baseline failed all three attempted pipelines, and local 4B
-probes informed routing. Do not turn local observations into Kaggle 4B pass,
-language-quality, robustness, or support claims.
+Authorized claim: the downloaded, hash-verified Kaggle v5 packet records 2/2
+canonical pipeline passes, 58/66 selected checks, and 1,481.381713 seconds over
+HS-001 and HS-003. Do not generalize those two synthetic cases into field
+reliability, broad language quality, robustness, injection resistance, user
+impact, or support for the ten unexecuted fixtures.
+
+Historical v4 remains a 1/2 pipeline run with HS-001 rejected by strict
+validation. Its later post-hoc replay under the exact-duplicate normalizer is
+not a new model/Kaggle execution and does not replace the v4 record. Local 4B
+captures and the failed Kaggle 1B baseline also remain separately labeled.

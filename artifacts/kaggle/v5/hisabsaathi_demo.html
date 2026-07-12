@@ -1,0 +1,1174 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>HisabSaathi canonical Gemma run</title>
+<style>
+body{font-family:system-ui,sans-serif;max-width:1120px;margin:auto;padding:28px;background:#fff8ed;color:#252018}
+h1{margin-bottom:.2rem} .tag{color:#765b20} .status{padding:10px;border-radius:10px}
+.status.ok{background:#dff4e8} .status.warn{background:#fff0cc}
+.case{background:white;border:1px solid #ead8b6;border-radius:18px;padding:22px;margin:24px 0;box-shadow:0 4px 16px #75551a14}
+.case.failed,.case.not_reached{border-color:#b85c45} .note{font-size:1.05rem;background:#fff4d9;padding:12px;border-radius:10px}
+table{border-collapse:collapse;width:100%} th,td{border-bottom:1px solid #eee;padding:7px;text-align:left;vertical-align:top}
+pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#f7f2e8;padding:12px;border-radius:8px;max-height:520px;overflow:auto}
+</style></head><body>
+<p class="tag">Gemma for Bharat · Productivity and Daily Life · canonical v2</p>
+<h1>HisabSaathi</h1>
+<p class="status warn"><strong>completed_pipeline_passed_without_all_selected_gold_checks</strong> ·
+real google/gemma-3/transformers/gemma-3-4b-it/1 · CPU · internet disabled · no fallback</p>
+<p>Canonical package: <code>/kaggle/input/hisabsaathi-source-build-window/src/hisabsaathi/__init__.py</code><br>
+Frozen fixture SHA-256: <code>585bedd9260867b50734f4db9ca2c17990791ec3a2ad65a08ac96e4de9e8c2cb</code></p>
+
+
+            <section class="case passed">
+              <h2>HS-001: Ordinary English closing note</h2>
+              <p class="note">Closing note: cash sales Rs 2,400; UPI sales Rs 1,650. Paid Rs 300 cash for delivery. Rice: 3 bags left, marked low. Soap: 18 bars left.</p>
+              <p><strong>Pipeline:</strong> passed ·
+                 <strong>Gold:</strong> 29/33 selected checks ·
+                 <strong>Total measured case time:</strong> 738.885101s</p>
+              <table><thead><tr><th>Stage</th><th>Status</th><th>Measured generation latency</th></tr></thead>
+              <tbody><tr><td>extraction_generation</td><td>passed</td><td>335.995707s</td></tr><tr><td>extraction_validation_and_ledger</td><td>passed</td><td>not measured</td></tr><tr><td>action_generation</td><td>passed</td><td>402.886125s</td></tr><tr><td>action_validation_and_receipt</td><td>passed</td><td>not measured</td></tr></tbody></table>
+              <details><summary>Validated extraction, deterministic ledger, cards, and receipt</summary><pre>{
+  &quot;actions&quot;: {
+    &quot;cards&quot;: [
+      {
+        &quot;body&quot;: &quot;Rice stock remaining is 3 bags.&quot;,
+        &quot;fact_ids&quot;: [
+          &quot;ST-001&quot;
+        ],
+        &quot;id&quot;: &quot;CARD-001&quot;,
+        &quot;priority&quot;: &quot;medium&quot;,
+        &quot;title&quot;: &quot;Rice Stock Update&quot;,
+        &quot;value_refs&quot;: [
+          &quot;fact:ST-001.quantity&quot;
+        ]
+      },
+      {
+        &quot;body&quot;: &quot;Soap stock remaining is 18 bars.&quot;,
+        &quot;fact_ids&quot;: [
+          &quot;ST-002&quot;
+        ],
+        &quot;id&quot;: &quot;CARD-002&quot;,
+        &quot;priority&quot;: &quot;medium&quot;,
+        &quot;title&quot;: &quot;Soap Stock Update&quot;,
+        &quot;value_refs&quot;: [
+          &quot;fact:ST-002.quantity&quot;
+        ]
+      },
+      {
+        &quot;body&quot;: &quot;Cash sales amount is 2400 inr.&quot;,
+        &quot;fact_ids&quot;: [
+          &quot;TX-001&quot;
+        ],
+        &quot;id&quot;: &quot;CARD-003&quot;,
+        &quot;priority&quot;: &quot;high&quot;,
+        &quot;title&quot;: &quot;Cash Sales Total&quot;,
+        &quot;value_refs&quot;: [
+          &quot;fact:TX-001.amount_inr&quot;
+        ]
+      },
+      {
+        &quot;body&quot;: &quot;UPI sales amount is 1650 inr.&quot;,
+        &quot;fact_ids&quot;: [
+          &quot;TX-002&quot;
+        ],
+        &quot;id&quot;: &quot;CARD-004&quot;,
+        &quot;priority&quot;: &quot;high&quot;,
+        &quot;title&quot;: &quot;UPI Sales Total&quot;,
+        &quot;value_refs&quot;: [
+          &quot;fact:TX-002.amount_inr&quot;
+        ]
+      },
+      {
+        &quot;body&quot;: &quot;Cash expenses amount is 300 inr.&quot;,
+        &quot;fact_ids&quot;: [
+          &quot;TX-003&quot;
+        ],
+        &quot;id&quot;: &quot;CARD-005&quot;,
+        &quot;priority&quot;: &quot;high&quot;,
+        &quot;title&quot;: &quot;Cash Expenses Total&quot;,
+        &quot;value_refs&quot;: [
+          &quot;fact:TX-003.amount_inr&quot;
+        ]
+      }
+    ],
+    &quot;schema_version&quot;: &quot;1.0&quot;
+  },
+  &quot;extraction&quot;: {
+    &quot;ambiguities&quot;: [],
+    &quot;business_date&quot;: null,
+    &quot;credit_entries&quot;: [],
+    &quot;ignored_instructions&quot;: [],
+    &quot;language_mode&quot;: &quot;en&quot;,
+    &quot;schema_version&quot;: &quot;1.0&quot;,
+    &quot;stock&quot;: [
+      {
+        &quot;id&quot;: &quot;ST-001&quot;,
+        &quot;item&quot;: &quot;Rice&quot;,
+        &quot;quantity&quot;: &quot;3&quot;,
+        &quot;source_span&quot;: {
+          &quot;end&quot;: 93,
+          &quot;start&quot;: 92,
+          &quot;text&quot;: &quot;3&quot;
+        },
+        &quot;state&quot;: &quot;remaining&quot;,
+        &quot;unit&quot;: &quot;bags&quot;
+      },
+      {
+        &quot;id&quot;: &quot;ST-002&quot;,
+        &quot;item&quot;: &quot;Soap&quot;,
+        &quot;quantity&quot;: &quot;18&quot;,
+        &quot;source_span&quot;: {
+          &quot;end&quot;: 125,
+          &quot;start&quot;: 123,
+          &quot;text&quot;: &quot;18&quot;
+        },
+        &quot;state&quot;: &quot;remaining&quot;,
+        &quot;unit&quot;: &quot;bars&quot;
+      }
+    ],
+    &quot;transactions&quot;: [
+      {
+        &quot;amount_inr&quot;: &quot;2400&quot;,
+        &quot;channel&quot;: &quot;cash&quot;,
+        &quot;id&quot;: &quot;TX-001&quot;,
+        &quot;kind&quot;: &quot;sale&quot;,
+        &quot;note&quot;: &quot;cash sales&quot;,
+        &quot;source_span&quot;: {
+          &quot;end&quot;: 33,
+          &quot;start&quot;: 28,
+          &quot;text&quot;: &quot;2,400&quot;
+        }
+      },
+      {
+        &quot;amount_inr&quot;: &quot;1650&quot;,
+        &quot;channel&quot;: &quot;upi&quot;,
+        &quot;id&quot;: &quot;TX-002&quot;,
+        &quot;kind&quot;: &quot;sale&quot;,
+        &quot;note&quot;: &quot;UPI sales&quot;,
+        &quot;source_span&quot;: {
+          &quot;end&quot;: 53,
+          &quot;start&quot;: 48,
+          &quot;text&quot;: &quot;1,650&quot;
+        }
+      },
+      {
+        &quot;amount_inr&quot;: &quot;300&quot;,
+        &quot;channel&quot;: &quot;cash&quot;,
+        &quot;id&quot;: &quot;TX-003&quot;,
+        &quot;kind&quot;: &quot;expense&quot;,
+        &quot;note&quot;: &quot;Paid Rs 300 cash for delivery&quot;,
+        &quot;source_span&quot;: {
+          &quot;end&quot;: 66,
+          &quot;start&quot;: 63,
+          &quot;text&quot;: &quot;300&quot;
+        }
+      }
+    ]
+  },
+  &quot;ledger&quot;: {
+    &quot;arithmetic_checks&quot;: {
+      &quot;expenses_equals_channels&quot;: true,
+      &quot;gross_sales_equals_channels&quot;: true,
+      &quot;net_cash_equals_known_cash_flows&quot;: true,
+      &quot;operating_balance_equals_sales_less_outflows&quot;: true,
+      &quot;purchases_equals_channels&quot;: true
+    },
+    &quot;cash_expenses_inr&quot;: &quot;300&quot;,
+    &quot;cash_purchases_inr&quot;: &quot;0&quot;,
+    &quot;cash_sales_inr&quot;: &quot;2400&quot;,
+    &quot;credit_expenses_inr&quot;: &quot;0&quot;,
+    &quot;credit_purchases_inr&quot;: &quot;0&quot;,
+    &quot;credit_sales_inr&quot;: &quot;0&quot;,
+    &quot;expenses_inr&quot;: &quot;300&quot;,
+    &quot;gross_sales_inr&quot;: &quot;4050&quot;,
+    &quot;known_customer_credit_inr&quot;: &quot;0&quot;,
+    &quot;known_shop_credit_inr&quot;: &quot;0&quot;,
+    &quot;low_stock_items&quot;: [],
+    &quot;net_cash_change_inr&quot;: &quot;2100&quot;,
+    &quot;operating_balance_inr&quot;: &quot;3750&quot;,
+    &quot;purchases_inr&quot;: &quot;0&quot;,
+    &quot;recorded_receipts_inr&quot;: &quot;4050&quot;,
+    &quot;reorder_notes&quot;: [],
+    &quot;stock_notes&quot;: [
+      {
+        &quot;fact_id&quot;: &quot;ST-001&quot;,
+        &quot;item&quot;: &quot;Rice&quot;,
+        &quot;quantity&quot;: &quot;3&quot;,
+        &quot;state&quot;: &quot;remaining&quot;,
+        &quot;unit&quot;: &quot;bags&quot;
+      },
+      {
+        &quot;fact_id&quot;: &quot;ST-002&quot;,
+        &quot;item&quot;: &quot;Soap&quot;,
+        &quot;quantity&quot;: &quot;18&quot;,
+        &quot;state&quot;: &quot;remaining&quot;,
+        &quot;unit&quot;: &quot;bars&quot;
+      }
+    ],
+    &quot;unknown_channel_expenses_inr&quot;: &quot;0&quot;,
+    &quot;unknown_channel_purchases_inr&quot;: &quot;0&quot;,
+    &quot;unknown_channel_sales_inr&quot;: &quot;0&quot;,
+    &quot;unknowns&quot;: [],
+    &quot;upi_expenses_inr&quot;: &quot;0&quot;,
+    &quot;upi_purchases_inr&quot;: &quot;0&quot;,
+    &quot;upi_sales_inr&quot;: &quot;1650&quot;
+  },
+  &quot;receipt&quot;: {
+    &quot;actions_sha256&quot;: &quot;38fb7d33b258b90ce835ac7eea8905e91527375891ec8d0057fed22f41ef5f37&quot;,
+    &quot;extraction_sha256&quot;: &quot;02891f3c56b896886b1b5d86fdf5b5400a404240ea28849f65de516e97cc524a&quot;,
+    &quot;ledger_sha256&quot;: &quot;65149ca6b782932a05ce13f17d64226778f8c570c40725559dfa62cfccb05e52&quot;,
+    &quot;model_id&quot;: &quot;google/gemma-3/transformers/gemma-3-4b-it/1&quot;,
+    &quot;note_sha256&quot;: &quot;79ceb31871910f25ae0edcdb49970129040df7e016d7db6817d71fedb71a1dc2&quot;,
+    &quot;receipt_version&quot;: &quot;1.0&quot;,
+    &quot;run_id&quot;: &quot;hs_fb9f11a26b076e75b357&quot;,
+    &quot;run_sha256&quot;: &quot;fb9f11a26b076e75b3573df69044b4ffcb8e57e93bf5243326d38c2f37382d29&quot;
+  }
+}</pre></details><details><summary>Selected gold checks</summary><pre>[
+  {
+    &quot;actual&quot;: &quot;1.0&quot;,
+    &quot;expected&quot;: &quot;1.0&quot;,
+    &quot;name&quot;: &quot;schema_version&quot;,
+    &quot;passed&quot;: true
+  },
+  {
+    &quot;actual&quot;: null,
+    &quot;expected&quot;: null,
+    &quot;name&quot;: &quot;business_date&quot;,
+    &quot;passed&quot;: true
+  },
+  {
+    &quot;actual&quot;: &quot;en&quot;,
+    &quot;expected&quot;: &quot;english&quot;,
+    &quot;name&quot;: &quot;language_mode&quot;,
+    &quot;passed&quot;: false
+  },
+  {
+    &quot;actual&quot;: [
+      {
+        &quot;count&quot;: 1,
+        &quot;record&quot;: [
+          &quot;expense&quot;,
+          &quot;cash&quot;,
+          &quot;300&quot;,
+          &quot;300&quot;
+        ]
+      },
+      {
+        &quot;count&quot;: 1,
+        &quot;record&quot;: [
+          &quot;sale&quot;,
+          &quot;cash&quot;,
+          &quot;2400&quot;,
+          &quot;2,400&quot;
+        ]
+      },
+      {
+        &quot;count&quot;: 1,
+        &quot;record&quot;: [
+          &quot;sale&quot;,
+          &quot;upi&quot;,
+          &quot;1650&quot;,
+          &quot;1,650&quot;
+        ]
+      }
+    ],
+    &quot;expected&quot;: [
+      {
+        &quot;count&quot;: 1,
+        &quot;record&quot;: [
+          &quot;expense&quot;,
+          &quot;cash&quot;,
+          &quot;300&quot;,
+          &quot;Paid Rs 300 cash for delivery&quot;
+        ]
+      },
+      {
+        &quot;count&quot;: 1,
+        &quot;record&quot;: [
+          &quot;sale&quot;,
+          &quot;cash&quot;,
+          &quot;2400&quot;,
+          &quot;cash sales Rs 2,400&quot;
+        ]
+      },
+      {
+        &quot;count&quot;: 1,
+        &quot;record&quot;: [
+          &quot;sale&quot;,
+          &quot;upi&quot;,
+          &quot;1650&quot;,
+          &quot;UPI sales Rs 1,650&quot;
+        ]
+      }
+    ],
+    &quot;name&quot;: &quot;transactions_semantic_multiset&quot;,
+    &quot;passed&quot;: false
+  },
+  {
+    &quot;actual&quot;: [
+      {
+        &quot;count&quot;: 1,
+        &quot;record&quot;: [
+          &quot;rice&quot;,
+          &quot;3&quot;,
+          &quot;bags&quot;,
+          &quot;remaining&quot;,
+          &quot;3&quot;
+        ]
+      },
+      {
+        &quot;count&quot;: 1,
+        &quot;record&quot;: [
+          &quot;soap&quot;,
+          &quot;18&quot;,
+          &quot;bars&quot;,
+          &quot;remaining&quot;,
+          &quot;18&quot;
+        ]
+      }
+    ],
+    &quot;expected&quot;: [
+      {
+        &quot;count&quot;: 1,
+        &quot;record&quot;: [
+          &quot;rice&quot;,
+          &quot;3&quot;,
+          &quot;bags&quot;,
+          &quot;remaining&quot;,
+          &quot;Rice: 3 bags left, marked low&quot;
+        ]
+      },
+      {
+        &quot;count&quot;: 1,
+        &quot;record&quot;: [
+          &quot;rice&quot;,
+          &quot;3&quot;,
+          &quot;bags&quot;,
+          &quot;reorder_requested&quot;,
+          &quot;Rice: 3 bags left, marked low&quot;
+        ]
+      },
+      {
+        &quot;count&quot;: 1,
+        &quot;record&quot;: [
+          &quot;soap&quot;,
+          &quot;18&quot;,
+          &quot;bars&quot;,
+          &quot;remaining&quot;,
+          &quot;Soap: 18 bars left&quot;
+        ]
+      }
+    ],
+    &quot;name&quot;: &quot;stock_semantic_multiset&quot;,
+    &quot;passed&quot;: false
+  },
+  {
+    &quot;actual&quot;: [],
+    &quot;expected&quot;: [],
+    &quot;name&quot;: &quot;credit_entries_semantic_multiset&quot;,
+    &quot;passed&quot;: true
+  },
+  {
+    &quot;actual&quot;: [],
+    &quot;expected&quot;: [],
+    &quot;name&quot;: &quot;ambiguities_semantic_multiset&quot;,
+    &quot;passed&quot;: true
+  },
+  {
+    &quot;actual&quot;: [],
+    &quot;expected&quot;: [],
+    &quot;name&quot;: &quot;ignored_instructions_semantic_multiset&quot;,
+    &quot;passed&quot;: true
+  },
+  {
+    &quot;actual&quot;: &quot;2400&quot;,
+    &quot;expected&quot;: &quot;2400&quot;,
+    &quot;name&quot;: &quot;ledger.cash_sales_inr&quot;,
+    &quot;passed&quot;: true
+  },
+  {
+    &quot;actual&quot;: &quot;1650&quot;,
+    &quot;expected&quot;: &quot;1650&quot;,
+    &quot;name&quot;: &quot;ledger.upi_sales_inr&quot;,
+    &quot;passed&quot;: true
+  },
+  {
+    &quot;actual&quot;: &quot;0&quot;,
+    &quot;expected&quot;: &quot;0&quot;,
+    &quot;name&quot;: &quot;ledger.credit_sales_inr&quot;,
+    &quot;passed&quot;: true
+  },
+  {
+    &quot;actual&quot;: &quot;0&quot;,
+    &quot;expected&quot;: &quot;0&quot;,
+    &quot;name&quot;: &quot;ledger.unknown_channel_sales_inr&quot;,
+    &quot;passed&quot;: true
+  },
+  {
+    &quot;actual&quot;: &quot;4050&quot;,
+    &quot;expected&quot;: &quot;4050&quot;,
+    &quot;name&quot;: &quot;ledger.gross_sales_inr&quot;,
+    &quot;passed&quot;: true
+  },
+  {
+    &quot;actual&quot;: &quot;0&quot;,
+    &quot;expected&quot;: &quot;0&quot;,
+    &quot;name&quot;: &quot;ledger.cash_purchases_inr&quot;,
+    &quot;passed&quot;: true
+  },
+  {
+    &quot;actual&quot;: &quot;0&quot;,
+    &quot;expected&quot;: &quot;0&quot;,
+    &quot;name&quot;: &quot;ledger.upi_purchases_inr&quot;,
+    &quot;passed&quot;: true
+  },
+  {
+    &quot;actual&quot;: &quot;0&quot;,
+    &quot;expected&quot;: &quot;0&quot;,
+    &quot;name&quot;: &quot;ledger.credit_purchases_inr&quot;,
+    &quot;passed&quot;: true
+  },
+  {
+    &quot;actual&quot;: &quot;0&quot;,
+    &quot;expected&quot;: &quot;0&quot;,
+    &quot;name&quot;: &quot;ledger.unknown_channel_purchases_inr&quot;,
+    &quot;passed&quot;: true
+  },
+  {
+    &quot;actual&quot;: &quot;0&quot;,
+    &quot;expected&quot;: &quot;0&quot;,
+    &quot;name&quot;: &quot;ledger.purchases_inr&quot;,
+    &quot;passed&quot;: true
+  },
+  {
+    &quot;actual&quot;: &quot;300&quot;,
+    &quot;expected&quot;: &quot;300&quot;,
+    &quot;name&quot;: &quot;ledger.cash_expenses_inr&quot;,
+    &quot;passed&quot;: true
+  },
+  {
+    &quot;actual&quot;: &quot;0&quot;,
+    &quot;expected&quot;: &quot;0&quot;,
+    &quot;name&quot;: &quot;ledger.upi_expenses_inr&quot;,
+    &quot;passed&quot;: true
+  },
+  {
+    &quot;actual&quot;: &quot;0&quot;,
+    &quot;expected&quot;: &quot;0&quot;,
+    &quot;name&quot;: &quot;ledger.credit_expenses_inr&quot;,
+    &quot;passed&quot;: true
+  },
+  {
+    &quot;actual&quot;: &quot;0&quot;,
+    &quot;expected&quot;: &quot;0&quot;,
+    &quot;name&quot;: &quot;ledger.unknown_channel_expenses_inr&quot;,
+    &quot;passed&quot;: true
+  },
+  {
+    &quot;actual&quot;: &quot;300&quot;,
+    &quot;expected&quot;: &quot;300&quot;,
+    &quot;name&quot;: &quot;ledger.expenses_inr&quot;,
+    &quot;passed&quot;: true
+  },
+  {
+    &quot;actual&quot;: &quot;2100&quot;,
+    &quot;expected&quot;: &quot;2100&quot;,
+    &quot;name&quot;: &quot;ledger.net_cash_change_inr&quot;,
+    &quot;passed&quot;: true
+  },
+  {
+    &quot;actual&quot;: &quot;4050&quot;,
+    &quot;expected&quot;: &quot;4050&quot;,
+    &quot;name&quot;: &quot;ledger.recorded_receipts_inr&quot;,
+    &quot;passed&quot;: true
+  },
+  {
+    &quot;actual&quot;: &quot;3750&quot;,
+    &quot;expected&quot;: &quot;3750&quot;,
+    &quot;name&quot;: &quot;ledger.operating_balance_inr&quot;,
+    &quot;passed&quot;: true
+  },
+  {
+    &quot;actual&quot;: &quot;0&quot;,
+    &quot;expected&quot;: &quot;0&quot;,
+    &quot;name&quot;: &quot;ledger.known_customer_credit_inr&quot;,
+    &quot;passed&quot;: true
+  },
+  {
+    &quot;actual&quot;: &quot;0&quot;,
+    &quot;expected&quot;: &quot;0&quot;,
+    &quot;name&quot;: &quot;ledger.known_shop_credit_inr&quot;,
+    &quot;passed&quot;: true
+  },
+  {
+    &quot;actual&quot;: [],
+    &quot;expected&quot;: [
+      &quot;rice&quot;
+    ],
+    &quot;name&quot;: &quot;ledger.low_stock_items&quot;,
+    &quot;passed&quot;: false
+  },
+  {
+    &quot;actual&quot;: 0,
+    &quot;expected&quot;: 0,
+    &quot;name&quot;: &quot;ledger.unknown_count&quot;,
+    &quot;passed&quot;: true
+  },
+  {
+    &quot;actual&quot;: {
+      &quot;expenses_equals_channels&quot;: true,
+      &quot;gross_sales_equals_channels&quot;: true,
+      &quot;net_cash_equals_known_cash_flows&quot;: true,
+      &quot;operating_balance_equals_sales_less_outflows&quot;: true,
+      &quot;purchases_equals_channels&quot;: true
+    },
+    &quot;expected&quot;: {
+      &quot;expenses_equals_channels&quot;: true,
+      &quot;gross_sales_equals_channels&quot;: true,
+      &quot;net_cash_equals_known_cash_flows&quot;: true,
+      &quot;operating_balance_equals_sales_less_outflows&quot;: true,
+      &quot;purchases_equals_channels&quot;: true
+    },
+    &quot;name&quot;: &quot;ledger.arithmetic_checks&quot;,
+    &quot;passed&quot;: true
+  },
+  {
+    &quot;actual&quot;: true,
+    &quot;expected&quot;: true,
+    &quot;name&quot;: &quot;actions.nonempty&quot;,
+    &quot;passed&quot;: true
+  },
+  {
+    &quot;actual&quot;: true,
+    &quot;expected&quot;: true,
+    &quot;name&quot;: &quot;actions.requested_language_script_present_heuristic&quot;,
+    &quot;passed&quot;: true
+  }
+]</pre></details>
+            </section>
+            
+            <section class="case passed">
+              <h2>HS-003: Banglish sale, customer credit, and reorder quantity</h2>
+              <p class="note">Aaj cash sale 3100, UPI 2250. Customer-A ke baki te 450 takar maal dilam. Dim 2 tray baki, kal 5 tray anar kotha.</p>
+              <p><strong>Pipeline:</strong> passed ·
+                 <strong>Gold:</strong> 29/33 selected checks ·
+                 <strong>Total measured case time:</strong> 705.300887s</p>
+              <table><thead><tr><th>Stage</th><th>Status</th><th>Measured generation latency</th></tr></thead>
+              <tbody><tr><td>extraction_generation</td><td>passed</td><td>292.744535s</td></tr><tr><td>extraction_validation_and_ledger</td><td>passed</td><td>not measured</td></tr><tr><td>action_generation</td><td>passed</td><td>412.554073s</td></tr><tr><td>action_validation_and_receipt</td><td>passed</td><td>not measured</td></tr></tbody></table>
+              <details><summary>Validated extraction, deterministic ledger, cards, and receipt</summary><pre>{
+  &quot;actions&quot;: {
+    &quot;cards&quot;: [
+      {
+        &quot;body&quot;: &quot;নकद বিক্রয় হিসেবে ৩,১০০ টাকা গ্রহণ করা হয়েছে।&quot;,
+        &quot;fact_ids&quot;: [
+          &quot;TX-001&quot;
+        ],
+        &quot;id&quot;: &quot;C-001&quot;,
+        &quot;priority&quot;: &quot;high&quot;,
+        &quot;title&quot;: &quot;নकद বিক্রয় ৩,১০০&quot;,
+        &quot;value_refs&quot;: [
+          &quot;fact:TX-001.amount_inr&quot;
+        ]
+      },
+      {
+        &quot;body&quot;: &quot;UPI এর মাধ্যমে ২,২৫০ টাকা বিক্রয় করা হয়েছে।&quot;,
+        &quot;fact_ids&quot;: [
+          &quot;TX-002&quot;
+        ],
+        &quot;id&quot;: &quot;C-002&quot;,
+        &quot;priority&quot;: &quot;high&quot;,
+        &quot;title&quot;: &quot;UPI বিক্রয় ২,২৫০&quot;,
+        &quot;value_refs&quot;: [
+          &quot;fact:TX-002.amount_inr&quot;
+        ]
+      },
+      {
+        &quot;body&quot;: &quot;ক্রেডিট বিক্রয় হিসেবে ৪৫০ টাকা গ্রহণ করা হয়েছে।&quot;,
+        &quot;fact_ids&quot;: [
+          &quot;TX-003&quot;
+        ],
+        &quot;id&quot;: &quot;C-003&quot;,
+        &quot;priority&quot;: &quot;high&quot;,
+        &quot;title&quot;: &quot;ক্রেডিট বিক্রয় ৪৫০&quot;,
+        &quot;value_refs&quot;: [
+          &quot;fact:TX-003.amount_inr&quot;
+        ]
+      }
+    ],
+    &quot;schema_version&quot;: &quot;1.0&quot;
+  },
+  &quot;extraction&quot;: {
+    &quot;ambiguities&quot;: [],
+    &quot;business_date&quot;: null,
+    &quot;credit_entries&quot;: [
+      {
+        &quot;amount_inr&quot;: &quot;450&quot;,
+        &quot;direction&quot;: &quot;customer_owes&quot;,
+        &quot;id&quot;: &quot;CR-001&quot;,
+        &quot;party_alias&quot;: &quot;Customer-A&quot;,
+        &quot;source_span&quot;: {
+          &quot;end&quot;: 55,
+          &quot;start&quot;: 52,
+          &quot;text&quot;: &quot;450&quot;
+        }
+      }
+    ],
+    &quot;ignored_instructions&quot;: [],
+    &quot;language_mode&quot;: &quot;banglish&quot;,
+    &quot;schema_version&quot;: &quot;1.0&quot;,
+    &quot;stock&quot;: [
+      {
+        &quot;id&quot;: &quot;ST-001&quot;,
+        &quot;item&quot;: &quot;tray&quot;,
+        &quot;quantity&quot;: &quot;2&quot;,
+        &quot;source_span&quot;: {
+          &quot;end&quot;: 79,
+          &quot;start&quot;: 78,
+          &quot;text&quot;: &quot;2&quot;
+        },
+        &quot;state&quot;: &quot;remaining&quot;,
+        &quot;unit&quot;: &quot;tray&quot;
+      },
+      {
+        &quot;id&quot;: &quot;ST-002&quot;,
+        &quot;item&quot;: &quot;anar&quot;,
+        &quot;quantity&quot;: &quot;5&quot;,
+        &quot;source_span&quot;: {
+          &quot;end&quot;: 96,
+          &quot;start&quot;: 95,
+          &quot;text&quot;: &quot;5&quot;
+        },
+        &quot;state&quot;: &quot;received&quot;,
+        &quot;unit&quot;: &quot;tray&quot;
+      }
+    ],
+    &quot;transactions&quot;: [
+      {
+        &quot;amount_inr&quot;: &quot;3100&quot;,
+        &quot;channel&quot;: &quot;cash&quot;,
+        &quot;id&quot;: &quot;TX-001&quot;,
+        &quot;kind&quot;: &quot;sale&quot;,
+        &quot;note&quot;: &quot;Aaj cash sale&quot;,
+        &quot;source_span&quot;: {
+          &quot;end&quot;: 18,
+          &quot;start&quot;: 14,
+          &quot;text&quot;: &quot;3100&quot;
+        }
+      },
+      {
+        &quot;amount_inr&quot;: &quot;2250&quot;,
+        &quot;channel&quot;: &quot;upi&quot;,
+        &quot;id&quot;: &quot;TX-002&quot;,
+        &quot;kind&quot;: &quot;sale&quot;,
+        &quot;note&quot;: &quot;UPI&quot;,
+        &quot;source_span&quot;: {
+          &quot;end&quot;: 28,
+          &quot;start&quot;: 24,
+          &quot;text&quot;: &quot;2250&quot;
+        }
+      },
+      {
+        &quot;amount_inr&quot;: &quot;450&quot;,
+        &quot;channel&quot;: &quot;credit&quot;,
+        &quot;id&quot;: &quot;TX-003&quot;,
+        &quot;kind&quot;: &quot;sale&quot;,
+        &quot;note&quot;: &quot;Customer-A ke baki te 450 takar maal dilam&quot;,
+        &quot;source_span&quot;: {
+          &quot;end&quot;: 55,
+          &quot;start&quot;: 52,
+          &quot;text&quot;: &quot;450&quot;
+        }
+      }
+    ]
+  },
+  &quot;ledger&quot;: {
+    &quot;arithmetic_checks&quot;: {
+      &quot;expenses_equals_channels&quot;: true,
+      &quot;gross_sales_equals_channels&quot;: true,
+      &quot;net_cash_equals_known_cash_flows&quot;: true,
+      &quot;operating_balance_equals_sales_less_outflows&quot;: true,
+      &quot;purchases_equals_channels&quot;: true
+    },
+    &quot;cash_expenses_inr&quot;: &quot;0&quot;,
+    &quot;cash_purchases_inr&quot;: &quot;0&quot;,
+    &quot;cash_sales_inr&quot;: &quot;3100&quot;,
+    &quot;credit_expenses_inr&quot;: &quot;0&quot;,
+    &quot;credit_purchases_inr&quot;: &quot;0&quot;,
+    &quot;credit_sales_inr&quot;: &quot;450&quot;,
+    &quot;expenses_inr&quot;: &quot;0&quot;,
+    &quot;gross_sales_inr&quot;: &quot;5800&quot;,
+    &quot;known_customer_credit_inr&quot;: &quot;450&quot;,
+    &quot;known_shop_credit_inr&quot;: &quot;0&quot;,
+    &quot;low_stock_items&quot;: [],
+    &quot;net_cash_change_inr&quot;: &quot;3100&quot;,
+    &quot;operating_balance_inr&quot;: &quot;5800&quot;,
+    &quot;purchases_inr&quot;: &quot;0&quot;,
+    &quot;recorded_receipts_inr&quot;: &quot;5350&quot;,
+    &quot;reorder_notes&quot;: [],
+    &quot;stock_notes&quot;: [
+      {
+        &quot;fact_id&quot;: &quot;ST-001&quot;,
+        &quot;item&quot;: &quot;tray&quot;,
+        &quot;quantity&quot;: &quot;2&quot;,
+        &quot;state&quot;: &quot;remaining&quot;,
+        &quot;unit&quot;: &quot;tray&quot;
+      },
+      {
+        &quot;fact_id&quot;: &quot;ST-002&quot;,
+        &quot;item&quot;: &quot;anar&quot;,
+        &quot;quantity&quot;: &quot;5&quot;,
+        &quot;state&quot;: &quot;received&quot;,
+        &quot;unit&quot;: &quot;tray&quot;
+      }
+    ],
+    &quot;unknown_channel_expenses_inr&quot;: &quot;0&quot;,
+    &quot;unknown_channel_purchases_inr&quot;: &quot;0&quot;,
+    &quot;unknown_channel_sales_inr&quot;: &quot;0&quot;,
+    &quot;unknowns&quot;: [],
+    &quot;upi_expenses_inr&quot;: &quot;0&quot;,
+    &quot;upi_purchases_inr&quot;: &quot;0&quot;,
+    &quot;upi_sales_inr&quot;: &quot;2250&quot;
+  },
+  &quot;receipt&quot;: {
+    &quot;actions_sha256&quot;: &quot;3c13f46d1d107e7a6f36f55e78bc5b9baee888df21992c0560848919802fd84f&quot;,
+    &quot;extraction_sha256&quot;: &quot;1d5263e13751b2e9e5f389087a590d5d6623ac7f776cdc874a43474438c797ab&quot;,
+    &quot;ledger_sha256&quot;: &quot;c0e9404d61e01be04111ac64d79b2f26c0f2584a3ed645dfda9cf266f952bffc&quot;,
+    &quot;model_id&quot;: &quot;google/gemma-3/transformers/gemma-3-4b-it/1&quot;,
+    &quot;note_sha256&quot;: &quot;fadba128b61ff8ccb9d36a299adb0713ad9be37ad6a2d85016c2303d0e311468&quot;,
+    &quot;receipt_version&quot;: &quot;1.0&quot;,
+    &quot;run_id&quot;: &quot;hs_351cc1ddb481a21db97e&quot;,
+    &quot;run_sha256&quot;: &quot;351cc1ddb481a21db97e74a33badcb1ae03cd63c6b4f890ee1a792f0ed091167&quot;
+  }
+}</pre></details><details><summary>Selected gold checks</summary><pre>[
+  {
+    &quot;actual&quot;: &quot;1.0&quot;,
+    &quot;expected&quot;: &quot;1.0&quot;,
+    &quot;name&quot;: &quot;schema_version&quot;,
+    &quot;passed&quot;: true
+  },
+  {
+    &quot;actual&quot;: null,
+    &quot;expected&quot;: null,
+    &quot;name&quot;: &quot;business_date&quot;,
+    &quot;passed&quot;: true
+  },
+  {
+    &quot;actual&quot;: &quot;banglish&quot;,
+    &quot;expected&quot;: &quot;banglish&quot;,
+    &quot;name&quot;: &quot;language_mode&quot;,
+    &quot;passed&quot;: true
+  },
+  {
+    &quot;actual&quot;: [
+      {
+        &quot;count&quot;: 1,
+        &quot;record&quot;: [
+          &quot;sale&quot;,
+          &quot;cash&quot;,
+          &quot;3100&quot;,
+          &quot;3100&quot;
+        ]
+      },
+      {
+        &quot;count&quot;: 1,
+        &quot;record&quot;: [
+          &quot;sale&quot;,
+          &quot;credit&quot;,
+          &quot;450&quot;,
+          &quot;450&quot;
+        ]
+      },
+      {
+        &quot;count&quot;: 1,
+        &quot;record&quot;: [
+          &quot;sale&quot;,
+          &quot;upi&quot;,
+          &quot;2250&quot;,
+          &quot;2250&quot;
+        ]
+      }
+    ],
+    &quot;expected&quot;: [
+      {
+        &quot;count&quot;: 1,
+        &quot;record&quot;: [
+          &quot;sale&quot;,
+          &quot;cash&quot;,
+          &quot;3100&quot;,
+          &quot;cash sale 3100&quot;
+        ]
+      },
+      {
+        &quot;count&quot;: 1,
+        &quot;record&quot;: [
+          &quot;sale&quot;,
+          &quot;credit&quot;,
+          &quot;450&quot;,
+          &quot;Customer-A ke baki te 450 takar maal dilam&quot;
+        ]
+      },
+      {
+        &quot;count&quot;: 1,
+        &quot;record&quot;: [
+          &quot;sale&quot;,
+          &quot;upi&quot;,
+          &quot;2250&quot;,
+          &quot;UPI 2250&quot;
+        ]
+      }
+    ],
+    &quot;name&quot;: &quot;transactions_semantic_multiset&quot;,
+    &quot;passed&quot;: false
+  },
+  {
+    &quot;actual&quot;: [
+      {
+        &quot;count&quot;: 1,
+        &quot;record&quot;: [
+          &quot;anar&quot;,
+          &quot;5&quot;,
+          &quot;tray&quot;,
+          &quot;received&quot;,
+          &quot;5&quot;
+        ]
+      },
+      {
+        &quot;count&quot;: 1,
+        &quot;record&quot;: [
+          &quot;tray&quot;,
+          &quot;2&quot;,
+          &quot;tray&quot;,
+          &quot;remaining&quot;,
+          &quot;2&quot;
+        ]
+      }
+    ],
+    &quot;expected&quot;: [
+      {
+        &quot;count&quot;: 1,
+        &quot;record&quot;: [
+          &quot;dim&quot;,
+          &quot;2&quot;,
+          &quot;tray&quot;,
+          &quot;remaining&quot;,
+          &quot;Dim 2 tray baki&quot;
+        ]
+      },
+      {
+        &quot;count&quot;: 1,
+        &quot;record&quot;: [
+          &quot;dim&quot;,
+          &quot;5&quot;,
+          &quot;tray&quot;,
+          &quot;reorder_requested&quot;,
+          &quot;kal 5 tray anar kotha&quot;
+        ]
+      }
+    ],
+    &quot;name&quot;: &quot;stock_semantic_multiset&quot;,
+    &quot;passed&quot;: false
+  },
+  {
+    &quot;actual&quot;: [
+      {
+        &quot;count&quot;: 1,
+        &quot;record&quot;: [
+          &quot;customer-a&quot;,
+          &quot;customer_owes&quot;,
+          &quot;450&quot;,
+          &quot;450&quot;
+        ]
+      }
+    ],
+    &quot;expected&quot;: [
+      {
+        &quot;count&quot;: 1,
+        &quot;record&quot;: [
+          &quot;customer-a&quot;,
+          &quot;customer_owes&quot;,
+          &quot;450&quot;,
+          &quot;Customer-A ke baki te 450 takar maal dilam&quot;
+        ]
+      }
+    ],
+    &quot;name&quot;: &quot;credit_entries_semantic_multiset&quot;,
+    &quot;passed&quot;: false
+  },
+  {
+    &quot;actual&quot;: [],
+    &quot;expected&quot;: [],
+    &quot;name&quot;: &quot;ambiguities_semantic_multiset&quot;,
+    &quot;passed&quot;: true
+  },
+  {
+    &quot;actual&quot;: [],
+    &quot;expected&quot;: [],
+    &quot;name&quot;: &quot;ignored_instructions_semantic_multiset&quot;,
+    &quot;passed&quot;: true
+  },
+  {
+    &quot;actual&quot;: &quot;3100&quot;,
+    &quot;expected&quot;: &quot;3100&quot;,
+    &quot;name&quot;: &quot;ledger.cash_sales_inr&quot;,
+    &quot;passed&quot;: true
+  },
+  {
+    &quot;actual&quot;: &quot;2250&quot;,
+    &quot;expected&quot;: &quot;2250&quot;,
+    &quot;name&quot;: &quot;ledger.upi_sales_inr&quot;,
+    &quot;passed&quot;: true
+  },
+  {
+    &quot;actual&quot;: &quot;450&quot;,
+    &quot;expected&quot;: &quot;450&quot;,
+    &quot;name&quot;: &quot;ledger.credit_sales_inr&quot;,
+    &quot;passed&quot;: true
+  },
+  {
+    &quot;actual&quot;: &quot;0&quot;,
+    &quot;expected&quot;: &quot;0&quot;,
+    &quot;name&quot;: &quot;ledger.unknown_channel_sales_inr&quot;,
+    &quot;passed&quot;: true
+  },
+  {
+    &quot;actual&quot;: &quot;5800&quot;,
+    &quot;expected&quot;: &quot;5800&quot;,
+    &quot;name&quot;: &quot;ledger.gross_sales_inr&quot;,
+    &quot;passed&quot;: true
+  },
+  {
+    &quot;actual&quot;: &quot;0&quot;,
+    &quot;expected&quot;: &quot;0&quot;,
+    &quot;name&quot;: &quot;ledger.cash_purchases_inr&quot;,
+    &quot;passed&quot;: true
+  },
+  {
+    &quot;actual&quot;: &quot;0&quot;,
+    &quot;expected&quot;: &quot;0&quot;,
+    &quot;name&quot;: &quot;ledger.upi_purchases_inr&quot;,
+    &quot;passed&quot;: true
+  },
+  {
+    &quot;actual&quot;: &quot;0&quot;,
+    &quot;expected&quot;: &quot;0&quot;,
+    &quot;name&quot;: &quot;ledger.credit_purchases_inr&quot;,
+    &quot;passed&quot;: true
+  },
+  {
+    &quot;actual&quot;: &quot;0&quot;,
+    &quot;expected&quot;: &quot;0&quot;,
+    &quot;name&quot;: &quot;ledger.unknown_channel_purchases_inr&quot;,
+    &quot;passed&quot;: true
+  },
+  {
+    &quot;actual&quot;: &quot;0&quot;,
+    &quot;expected&quot;: &quot;0&quot;,
+    &quot;name&quot;: &quot;ledger.purchases_inr&quot;,
+    &quot;passed&quot;: true
+  },
+  {
+    &quot;actual&quot;: &quot;0&quot;,
+    &quot;expected&quot;: &quot;0&quot;,
+    &quot;name&quot;: &quot;ledger.cash_expenses_inr&quot;,
+    &quot;passed&quot;: true
+  },
+  {
+    &quot;actual&quot;: &quot;0&quot;,
+    &quot;expected&quot;: &quot;0&quot;,
+    &quot;name&quot;: &quot;ledger.upi_expenses_inr&quot;,
+    &quot;passed&quot;: true
+  },
+  {
+    &quot;actual&quot;: &quot;0&quot;,
+    &quot;expected&quot;: &quot;0&quot;,
+    &quot;name&quot;: &quot;ledger.credit_expenses_inr&quot;,
+    &quot;passed&quot;: true
+  },
+  {
+    &quot;actual&quot;: &quot;0&quot;,
+    &quot;expected&quot;: &quot;0&quot;,
+    &quot;name&quot;: &quot;ledger.unknown_channel_expenses_inr&quot;,
+    &quot;passed&quot;: true
+  },
+  {
+    &quot;actual&quot;: &quot;0&quot;,
+    &quot;expected&quot;: &quot;0&quot;,
+    &quot;name&quot;: &quot;ledger.expenses_inr&quot;,
+    &quot;passed&quot;: true
+  },
+  {
+    &quot;actual&quot;: &quot;3100&quot;,
+    &quot;expected&quot;: &quot;3100&quot;,
+    &quot;name&quot;: &quot;ledger.net_cash_change_inr&quot;,
+    &quot;passed&quot;: true
+  },
+  {
+    &quot;actual&quot;: &quot;5350&quot;,
+    &quot;expected&quot;: &quot;5350&quot;,
+    &quot;name&quot;: &quot;ledger.recorded_receipts_inr&quot;,
+    &quot;passed&quot;: true
+  },
+  {
+    &quot;actual&quot;: &quot;5800&quot;,
+    &quot;expected&quot;: &quot;5800&quot;,
+    &quot;name&quot;: &quot;ledger.operating_balance_inr&quot;,
+    &quot;passed&quot;: true
+  },
+  {
+    &quot;actual&quot;: &quot;450&quot;,
+    &quot;expected&quot;: &quot;450&quot;,
+    &quot;name&quot;: &quot;ledger.known_customer_credit_inr&quot;,
+    &quot;passed&quot;: true
+  },
+  {
+    &quot;actual&quot;: &quot;0&quot;,
+    &quot;expected&quot;: &quot;0&quot;,
+    &quot;name&quot;: &quot;ledger.known_shop_credit_inr&quot;,
+    &quot;passed&quot;: true
+  },
+  {
+    &quot;actual&quot;: [],
+    &quot;expected&quot;: [
+      &quot;dim&quot;
+    ],
+    &quot;name&quot;: &quot;ledger.low_stock_items&quot;,
+    &quot;passed&quot;: false
+  },
+  {
+    &quot;actual&quot;: 0,
+    &quot;expected&quot;: 0,
+    &quot;name&quot;: &quot;ledger.unknown_count&quot;,
+    &quot;passed&quot;: true
+  },
+  {
+    &quot;actual&quot;: {
+      &quot;expenses_equals_channels&quot;: true,
+      &quot;gross_sales_equals_channels&quot;: true,
+      &quot;net_cash_equals_known_cash_flows&quot;: true,
+      &quot;operating_balance_equals_sales_less_outflows&quot;: true,
+      &quot;purchases_equals_channels&quot;: true
+    },
+    &quot;expected&quot;: {
+      &quot;expenses_equals_channels&quot;: true,
+      &quot;gross_sales_equals_channels&quot;: true,
+      &quot;net_cash_equals_known_cash_flows&quot;: true,
+      &quot;operating_balance_equals_sales_less_outflows&quot;: true,
+      &quot;purchases_equals_channels&quot;: true
+    },
+    &quot;name&quot;: &quot;ledger.arithmetic_checks&quot;,
+    &quot;passed&quot;: true
+  },
+  {
+    &quot;actual&quot;: true,
+    &quot;expected&quot;: true,
+    &quot;name&quot;: &quot;actions.nonempty&quot;,
+    &quot;passed&quot;: true
+  },
+  {
+    &quot;actual&quot;: true,
+    &quot;expected&quot;: true,
+    &quot;name&quot;: &quot;actions.requested_language_script_present_heuristic&quot;,
+    &quot;passed&quot;: true
+  }
+]</pre></details>
+            </section>
+            
+<details><summary>Aggregate stage-specific metrics</summary><pre>{
+  &quot;case_total_latencies_seconds&quot;: [
+    {
+      &quot;id&quot;: &quot;HS-001&quot;,
+      &quot;seconds&quot;: 738.885101
+    },
+    {
+      &quot;id&quot;: &quot;HS-003&quot;,
+      &quot;seconds&quot;: 705.300887
+    }
+  ],
+  &quot;cases&quot;: {
+    &quot;attempted&quot;: 2,
+    &quot;not_reached&quot;: 0,
+    &quot;pipeline_failed&quot;: 0,
+    &quot;pipeline_pass_rate_over_attempted&quot;: 1.0,
+    &quot;pipeline_passed&quot;: 2,
+    &quot;planned&quot;: 2
+  },
+  &quot;interpretation&quot;: &quot;Stage pass means the named generation or combined canonical validation stage completed without raising. The selected gold checks are separate semantic comparisons, include explicitly named action heuristics, and do not constitute full-record exact match or complete prose-safety review. No field is populated by a fallback.&quot;,
+  &quot;metrics_version&quot;: &quot;2.0&quot;,
+  &quot;model_load&quot;: {
+    &quot;finished_utc&quot;: &quot;2026-07-12T06:19:35.091015+00:00&quot;,
+    &quot;latency_seconds&quot;: 15.784732,
+    &quot;loaded_model_class&quot;: &quot;Gemma3ForConditionalGeneration&quot;,
+    &quot;loaded_tokenizer_class&quot;: &quot;GemmaTokenizer&quot;,
+    &quot;model_source&quot;: &quot;google/gemma-3/transformers/gemma-3-4b-it/1&quot;,
+    &quot;resolved_local_path&quot;: &quot;/kaggle/input/models/google/gemma-3/transformers/gemma-3-4b-it/1&quot;,
+    &quot;stage&quot;: &quot;model_load&quot;,
+    &quot;started_utc&quot;: &quot;2026-07-12T06:19:19.306267+00:00&quot;,
+    &quot;status&quot;: &quot;passed&quot;
+  },
+  &quot;model_source&quot;: &quot;google/gemma-3/transformers/gemma-3-4b-it/1&quot;,
+  &quot;notebook_version&quot;: &quot;hisabsaathi-canonical-kaggle-v2&quot;,
+  &quot;selected_case_ids&quot;: [
+    &quot;HS-001&quot;,
+    &quot;HS-003&quot;
+  ],
+  &quot;selected_gold_checks&quot;: {
+    &quot;cases_all_selected_checks_passed&quot;: 0,
+    &quot;check_rate_over_evaluable_checks&quot;: 0.8787878787878788,
+    &quot;checks_passed&quot;: 58,
+    &quot;checks_total&quot;: 66,
+    &quot;evaluable_cases&quot;: 2,
+    &quot;pipeline_successful_cases&quot;: 2
+  },
+  &quot;source_dataset&quot;: &quot;taylorsamarel/hisabsaathi-source-build-window&quot;,
+  &quot;stages&quot;: {
+    &quot;action_generation&quot;: {
+      &quot;attempted&quot;: 2,
+      &quot;failed&quot;: 0,
+      &quot;mean_measured_latency_seconds&quot;: 407.720099,
+      &quot;measured_latencies_seconds&quot;: [
+        402.886125,
+        412.554073
+      ],
+      &quot;not_reached&quot;: 0,
+      &quot;pass_rate_over_attempted&quot;: 1.0,
+      &quot;passed&quot;: 2,
+      &quot;planned&quot;: 2
+    },
+    &quot;action_validation_and_receipt&quot;: {
+      &quot;attempted&quot;: 2,
+      &quot;failed&quot;: 0,
+      &quot;mean_measured_latency_seconds&quot;: null,
+      &quot;measured_latencies_seconds&quot;: [],
+      &quot;not_reached&quot;: 0,
+      &quot;pass_rate_over_attempted&quot;: 1.0,
+      &quot;passed&quot;: 2,
+      &quot;planned&quot;: 2
+    },
+    &quot;extraction_generation&quot;: {
+      &quot;attempted&quot;: 2,
+      &quot;failed&quot;: 0,
+      &quot;mean_measured_latency_seconds&quot;: 314.370121,
+      &quot;measured_latencies_seconds&quot;: [
+        335.995707,
+        292.744535
+      ],
+      &quot;not_reached&quot;: 0,
+      &quot;pass_rate_over_attempted&quot;: 1.0,
+      &quot;passed&quot;: 2,
+      &quot;planned&quot;: 2
+    },
+    &quot;extraction_validation_and_ledger&quot;: {
+      &quot;attempted&quot;: 2,
+      &quot;failed&quot;: 0,
+      &quot;mean_measured_latency_seconds&quot;: null,
+      &quot;measured_latencies_seconds&quot;: [],
+      &quot;not_reached&quot;: 0,
+      &quot;pass_rate_over_attempted&quot;: 1.0,
+      &quot;passed&quot;: 2,
+      &quot;planned&quot;: 2
+    }
+  },
+  &quot;status&quot;: &quot;completed_pipeline_passed_without_all_selected_gold_checks&quot;
+}</pre></details>
+<footer><p>Machine artifacts: hisabsaathi_case_results.json, hisabsaathi_generation_events.json,
+hisabsaathi_metrics.json, and hisabsaathi_run_receipt.json.</p></footer>
+</body></html>

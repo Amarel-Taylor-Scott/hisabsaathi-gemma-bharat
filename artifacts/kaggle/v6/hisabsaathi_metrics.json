@@ -1,0 +1,97 @@
+{
+  "case_total_latencies_seconds": [
+    {
+      "id": "HS-001",
+      "seconds": 850.524804
+    },
+    {
+      "id": "HS-003",
+      "seconds": 823.445852
+    }
+  ],
+  "cases": {
+    "attempted": 2,
+    "not_reached": 0,
+    "pipeline_failed": 0,
+    "pipeline_pass_rate_over_attempted": 1.0,
+    "pipeline_passed": 2,
+    "planned": 2
+  },
+  "interpretation": "Stage pass means the named generation or combined canonical validation stage completed without raising. The selected gold checks are separate semantic comparisons, include explicitly named action heuristics, and do not constitute full-record exact match or complete prose-safety review. No field is populated by a fallback.",
+  "metrics_version": "2.0",
+  "model_load": {
+    "finished_utc": "2026-07-12T16:00:41.504690+00:00",
+    "latency_seconds": 15.384788,
+    "loaded_model_class": "Gemma3ForConditionalGeneration",
+    "loaded_tokenizer_class": "GemmaTokenizer",
+    "model_source": "google/gemma-3/transformers/gemma-3-4b-it/1",
+    "resolved_local_path": "/kaggle/input/models/google/gemma-3/transformers/gemma-3-4b-it/1",
+    "stage": "model_load",
+    "started_utc": "2026-07-12T16:00:26.119889+00:00",
+    "status": "passed"
+  },
+  "model_source": "google/gemma-3/transformers/gemma-3-4b-it/1",
+  "notebook_version": "hisabsaathi-canonical-kaggle-v2",
+  "selected_case_ids": [
+    "HS-001",
+    "HS-003"
+  ],
+  "selected_gold_checks": {
+    "cases_all_selected_checks_passed": 0,
+    "check_rate_over_evaluable_checks": 0.8787878787878788,
+    "checks_passed": 58,
+    "checks_total": 66,
+    "evaluable_cases": 2,
+    "pipeline_successful_cases": 2
+  },
+  "source_dataset": "taylorsamarel/hisabsaathi-source-build-window",
+  "stages": {
+    "action_generation": {
+      "attempted": 2,
+      "failed": 0,
+      "mean_measured_latency_seconds": 474.028467,
+      "measured_latencies_seconds": [
+        468.465118,
+        479.591816
+      ],
+      "not_reached": 0,
+      "pass_rate_over_attempted": 1.0,
+      "passed": 2,
+      "planned": 2
+    },
+    "action_validation_and_receipt": {
+      "attempted": 2,
+      "failed": 0,
+      "mean_measured_latency_seconds": null,
+      "measured_latencies_seconds": [],
+      "not_reached": 0,
+      "pass_rate_over_attempted": 1.0,
+      "passed": 2,
+      "planned": 2
+    },
+    "extraction_generation": {
+      "attempted": 2,
+      "failed": 0,
+      "mean_measured_latency_seconds": 362.95402750000005,
+      "measured_latencies_seconds": [
+        382.056413,
+        343.851642
+      ],
+      "not_reached": 0,
+      "pass_rate_over_attempted": 1.0,
+      "passed": 2,
+      "planned": 2
+    },
+    "extraction_validation_and_ledger": {
+      "attempted": 2,
+      "failed": 0,
+      "mean_measured_latency_seconds": null,
+      "measured_latencies_seconds": [],
+      "not_reached": 0,
+      "pass_rate_over_attempted": 1.0,
+      "passed": 2,
+      "planned": 2
+    }
+  },
+  "status": "completed_pipeline_passed_without_all_selected_gold_checks"
+}

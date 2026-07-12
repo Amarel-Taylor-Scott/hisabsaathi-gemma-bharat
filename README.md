@@ -112,10 +112,12 @@ The executed target is the official Kaggle model attachment
 in 1,481.381713 seconds. The completed Kaggle 1B run remains a failed baseline:
 three cases attempted, zero pipeline passes. A separate local 4B HS-001 probe
 completed in 59.532 seconds but omitted the expected rice reorder fact. These
-three evidence states remain separate; only the downloaded v5 packet supports
-the Kaggle 4B results below.
+three evidence states remain separate. The downloaded v5 packet supports the
+receipt-bound media and exact timing below; public v6 independently replicated
+its nonvolatile result content.
 
 Evidence: [Kaggle 4B v5 receipt](artifacts/receipts/kaggle_push_v5.json),
+[public v6 replication receipt](artifacts/receipts/kaggle_push_v6_public.json),
 [Kaggle 1B failure receipt](artifacts/receipts/kaggle_push_v3.json), and
 [local 4B HS-001 receipt](artifacts/receipts/local_gemma3_4b_hs001_summary.json).
 Google's Gemma 3 model card describes the family as multilingual; that motivates
@@ -244,9 +246,11 @@ the coded contracts and repair boundaries; it is not a model-accuracy or field-
 impact result.
 
 The same notebook source was pushed as public Kaggle v6 solely to publish the
-judge-facing notebook. It was still running when the publication receipt was
-captured, so every measured claim above remains pinned to downloaded v5 rather
-than inferred from v6 status.
+judge-facing notebook. It completed on offline CPU in 1,708.110156 seconds and
+replicated 2/2 pipeline passes and 58/66 selected checks. A normalized comparison
+of the four JSON outputs found no nonvolatile differences from v5. Exact timing,
+run IDs, timestamps, notebook version, and artifact hashes differ, so the video
+and headline timing remain pinned to v5 while v6 serves as public replication.
 
 ## Safety and privacy boundary
 

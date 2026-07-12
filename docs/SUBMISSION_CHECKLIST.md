@@ -71,6 +71,8 @@ buffer. Saving a draft is not submission.
   `https://amarel-taylor-scott.github.io/hisabsaathi-gemma-bharat/`.
 - [x] Kaggle notebook public visibility verified by anonymous HTTP and ordinary
   public kernel search.
+- [x] Public v6 rerun completed and its downloaded outputs replicated v5's 2/2
+  pipeline passes and 58/66 selected checks with no nonvolatile JSON differences.
 - [ ] YouTube playback verified.
 - [ ] Kaggle Writeup **Submit** button pressed.
 - [ ] Final selected entry confirmed.

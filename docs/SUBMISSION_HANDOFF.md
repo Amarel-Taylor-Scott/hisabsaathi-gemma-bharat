@@ -35,9 +35,11 @@ remote README hash matched the local submission branch. The YouTube video URL
 does not yet exist in the verified handoff state; do not invent it.
 
 The unchanged notebook source was published as Kaggle v6 at 2026-07-12
-12:00 EDT. Anonymous HTTP access and ordinary public kernel search both passed;
-the rerun was still `RUNNING` at receipt time. Measured claims remain pinned to
-the downloaded, hash-verified v5 packet until v6 completes and is harvested.
+12:00 EDT. Anonymous HTTP access and ordinary public kernel search both passed.
+The public CPU rerun completed in 1,708.110156 seconds and independently
+replicated 2/2 pipeline passes and 58/66 selected checks. A normalized comparison
+of four JSON outputs found no nonvolatile differences from v5. The demo video
+and headline timing remain pinned to their exact v5 evidence packet.
 
 ## Submission assets
 
@@ -57,7 +59,9 @@ All paths are relative to the project root unless an absolute path is shown.
 - Paste-ready YouTube metadata: `docs/YOUTUBE_UPLOAD.md`
 - Media manifest: `artifacts/media/media_manifest.json`
 - Kaggle v5 evidence packet: `artifacts/kaggle/v5/`
+- Public Kaggle v6 replication packet: `artifacts/kaggle/v6/`
 - Platform receipt: `artifacts/receipts/kaggle_push_v5.json`
+- Public replication receipt: `artifacts/receipts/kaggle_push_v6_public.json`
 - Public notebook source: `kaggle/hisabsaathi_kaggle.ipynb`
 
 Absolute project root:
@@ -104,8 +108,8 @@ and does not rewrite v4.
    that the remaining team/rules declarations are accurate before submission.
 2. Use the verified public live-demo URL above in the Kaggle Project Link field;
    keep the public repository URL in the writeup.
-3. Attach the now-public Kaggle notebook to the Writeup. After v6 completes,
-   verify its output and version history while logged out.
+3. Attach the now-public, completed Kaggle v6 notebook to the Writeup and verify
+   its output and version history while logged out.
 4. Upload `artifacts/media/hisabsaathi-demo.mp4` to YouTube as public or
    unlisted—not private—verify playback, and insert the real URL.
 5. Attach the cover, video, and at least two legible real-result screenshots to

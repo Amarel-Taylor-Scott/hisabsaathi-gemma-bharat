@@ -243,6 +243,11 @@ Current deterministic implementation check: **106 tests pass**. That verifies
 the coded contracts and repair boundaries; it is not a model-accuracy or field-
 impact result.
 
+The same notebook source was pushed as public Kaggle v6 solely to publish the
+judge-facing notebook. It was still running when the publication receipt was
+captured, so every measured claim above remains pinned to downloaded v5 rather
+than inferred from v6 status.
+
 ## Safety and privacy boundary
 
 Use aliases and synthetic examples in public artifacts. Do not paste customer

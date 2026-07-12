@@ -1,0 +1,17 @@
+{
+  "receipt_version": "1.0",
+  "competition_slug": "gemma-for-bharat-gd-go-c-jis-university-2026",
+  "kernel_ref": "taylorsamarel/hisabsaathi-grounded-mixed-language-kirana-ledger",
+  "kernel_url": "https://www.kaggle.com/code/taylorsamarel/hisabsaathi-grounded-mixed-language-kirana-ledger",
+  "kernel_version": 6,
+  "pushed_at": "2026-07-12T12:00:06-04:00",
+  "visibility": "public",
+  "status_at_receipt": "RUNNING",
+  "notebook_sha256": "47ea28f634dbe2769f90f6135263fcf968b8fc519b3c4cb32132682f9ef5cac7",
+  "kernel_metadata_sha256": "38648dce436dde30057959159ef9945d65aca1e5c958195eb943bd1d558a9fbd",
+  "code_change_from_v5": false,
+  "publication_change": "is_private true to false",
+  "anonymous_http_status": 200,
+  "ordinary_public_kernel_search_found": true,
+  "evidence_boundary": "This is a publication rerun. Until its output is complete and downloaded, measured model claims remain pinned to the hash-verified v5 packet."
+}

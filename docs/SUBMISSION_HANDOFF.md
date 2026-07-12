@@ -34,6 +34,11 @@ The public repository was verified without GitHub authentication, and its
 remote README hash matched the local submission branch. The YouTube video URL
 does not yet exist in the verified handoff state; do not invent it.
 
+The unchanged notebook source was published as Kaggle v6 at 2026-07-12
+12:00 EDT. Anonymous HTTP access and ordinary public kernel search both passed;
+the rerun was still `RUNNING` at receipt time. Measured claims remain pinned to
+the downloaded, hash-verified v5 packet until v6 completes and is harvested.
+
 ## Submission assets
 
 All paths are relative to the project root unless an absolute path is shown.
@@ -99,8 +104,8 @@ and does not rewrite v4.
    that the remaining team/rules declarations are accurate before submission.
 2. Use the verified public live-demo URL above in the Kaggle Project Link field;
    keep the public repository URL in the writeup.
-3. Make the Kaggle notebook public, attach it to the Writeup, and verify the v5
-   output is visible while logged out.
+3. Attach the now-public Kaggle notebook to the Writeup. After v6 completes,
+   verify its output and version history while logged out.
 4. Upload `artifacts/media/hisabsaathi-demo.mp4` to YouTube as public or
    unlisted—not private—verify playback, and insert the real URL.
 5. Attach the cover, video, and at least two legible real-result screenshots to

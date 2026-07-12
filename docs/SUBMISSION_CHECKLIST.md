@@ -36,7 +36,8 @@ buffer. Saving a draft is not submission.
   `https://github.com/Amarel-Taylor-Scott/hisabsaathi-gemma-bharat`.
 - [x] MIT `LICENSE` present.
 - [x] Setup and reproduction commands tested from a clean environment.
-- [ ] Public Kaggle notebook is attached in Project Files.
+- [ ] Public Kaggle notebook is attached in Project Files; public visibility is
+  already verified, while v6 is a no-code-change publication rerun.
 - [x] Notebook renders outputs and identifies the exact model source.
 - [ ] No tokens, cookies, environment dumps, customer data, or machine-local paths.
 - [x] Tests and evaluation fixtures are included.
@@ -68,7 +69,8 @@ buffer. Saving a draft is not submission.
 
 - [x] Public live-demo project link requires no login or paywall:
   `https://amarel-taylor-scott.github.io/hisabsaathi-gemma-bharat/`.
-- [ ] Kaggle notebook visibility verified.
+- [x] Kaggle notebook public visibility verified by anonymous HTTP and ordinary
+  public kernel search.
 - [ ] YouTube playback verified.
 - [ ] Kaggle Writeup **Submit** button pressed.
 - [ ] Final selected entry confirmed.

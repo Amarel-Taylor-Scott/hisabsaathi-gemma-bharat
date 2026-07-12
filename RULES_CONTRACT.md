@@ -14,7 +14,11 @@ This build targets:
 
 - Track: Build With Gemma
 - Focus area: Productivity and Daily Life
-- Primary inference engine: `google/gemma-3/transformers/gemma-3-4b-it/1`
+- Executed primary inference engine: `google/gemma-3/transformers/gemma-3-1b-it/1`
+  on an offline CPU notebook. Live quota inspection at build start showed the
+  account's GPU allocation exhausted until 2026-07-18, while CPU remained
+  available. The 1B choice is deliberate for reproducibility and low-resource
+  deployment; 4B may be described only as an unexecuted optional upgrade.
 - Required deliverables: working demo, public code/notebook, Kaggle writeup,
   cover image, public or unlisted YouTube video of at most three minutes, and a
   public project link.
@@ -27,4 +31,3 @@ This build targets:
 
 Human gate still requiring confirmation: the participant satisfies the event's
 student eligibility requirement.
-

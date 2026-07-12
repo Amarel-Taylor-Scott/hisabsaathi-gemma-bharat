@@ -45,6 +45,9 @@ extraction/action normalizers change it.
 
 The extraction normalizer performs only bounded evidence recovery:
 
+- drop a transaction-array object only when its exact keys are the stock schema
+  plus `kind="stock"` and every stock field except `id` is JSON-equal to an
+  already-present strict stock record; the object is not moved or retyped;
 - if model-quoted span text appears exactly once, recompute its zero-based,
   end-exclusive offsets;
 - if span text is missing, use an amount/quantity only when exactly one numeric
@@ -62,8 +65,10 @@ whose fact IDs are absent, empty, or unknown, and removes recognized visible
 machine references from owner-facing text. A well-formed but unsupported
 reference is not silently replaced; the strict action guard rejects it.
 
-This is deterministic single-pass post-processing, not another Gemma call.
-Prompts, fixture gold, expected metrics, and later evaluation outcomes do not
+This is deterministic single-pass post-processing, not another Gemma call. The
+exact duplicate test runs before the other repairs, so later offset or unit
+recovery cannot make a near-match eligible. Prompts, fixture gold, expected
+metrics, and later evaluation outcomes do not
 enter it. Missing facts, paraphrased evidence, repeated matching quotes or
 numbers, ambiguous units, and unsupported enums remain unrepaired and reach a
 visible strict failure or explicit unknown.

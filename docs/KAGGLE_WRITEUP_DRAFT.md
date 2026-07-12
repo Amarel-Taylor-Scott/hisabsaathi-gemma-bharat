@@ -61,9 +61,11 @@ notes, unknowns, and arithmetic identities.
 
 Normalization is a single deterministic pass, not another model attempt. The
 runner isolates one outer JSON object. Code can then fix an exact quote's
-offsets when it occurs once, recover a missing span from one equal numeric
-literal, fill a simple adjacent English stock unit, and repair transaction enums
-only from a matching explicit credit direction or bounded local cue. For cards,
+offsets when it occurs once, remove a strictly stock-shaped transaction copy
+only when all stock fields except its ID exactly equal an already-present stock
+record, recover a missing span from one equal numeric literal, fill a simple
+adjacent English stock unit, and repair transaction enums only from a matching
+explicit credit direction or bounded local cue. No fact is moved or created. For cards,
 it derives numeric references only from already cited facts, drops cards with
 missing/unknown facts, and removes visible machine references. The raw runner
 JSON is retained in generation events. Fixture answers and expected metrics

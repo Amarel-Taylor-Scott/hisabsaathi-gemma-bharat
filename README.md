@@ -71,6 +71,9 @@ Gemma generation; it does not call the model again. The runner first isolates
 one balanced outer JSON object and rejects missing, incomplete, or multiple
 object payloads. Before extraction validation, code may:
 
+- drop a `kind="stock"` object misplaced in `transactions` only when it has
+  exactly the stock keys plus `kind` and every stock field except `id` is
+  JSON-equal to a strict record already present in `stock`;
 - repair offsets for an exact quote that occurs once in the note;
 - recover a missing span from a uniquely matching exact numeric literal;
 - fill a simple adjacent English stock unit such as `bags` after that unique
@@ -85,6 +88,11 @@ recognized visible machine references from owner-facing prose. Existing
 well-formed references still face the strict guard; normalization does not make
 them trustworthy by default.
 
+The misplaced copy is never moved, retyped, or used to create a stock fact.
+The downloaded v4 HS-001 capture passes strict parse and ledger construction
+under this rule in a [post-hoc replay receipt](artifacts/receipts/kaggle_v4_hs001_posthoc_normalizer_replay.json).
+That replay is not a new model or Kaggle run and does not rewrite v4's recorded
+HS-001 failure.
 The notebook retains the raw runner JSON—the isolated object returned before
 these extraction/action repairs—in its generation events. Fixture gold and
 expected ledgers never enter normalization. Repeated evidence, missing facts,

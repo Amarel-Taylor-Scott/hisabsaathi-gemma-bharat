@@ -62,10 +62,13 @@ returned before extraction/action normalization. The report must distinguish:
 4. strict extraction or action validation completed; and
 5. selected semantic checks completed.
 
-Allowed extraction repairs are exact-unique quote offsets, a missing span backed
-by one matching numeric literal, an adjacent simple English stock unit, and
-bounded transaction enums supported by a matching credit direction or explicit
-local lexical cue. Allowed action repairs derive `value_refs` only from already
+Allowed extraction repairs are removal of an exactly stock-shaped transaction
+copy only when every stock field except `id` equals an already-present strict
+stock record, exact-unique quote offsets, a missing span backed by one matching
+numeric literal, an adjacent simple English stock unit, and bounded transaction
+enums supported by a matching credit direction or explicit local lexical cue.
+The duplicate check precedes all other repairs and never moves or creates a
+record. Allowed action repairs derive `value_refs` only from already
 cited facts, drop cards with absent/unknown facts, and remove visible machine
 references. Fixture expectations and gold metrics must never be supplied to
 these functions.
@@ -74,6 +77,10 @@ Repeated literals/quotes, paraphrases, missing facts, ambiguous units, and
 unsupported enum meanings must remain unrepaired. Record both pre-normalization
 and accepted-output hashes so a normalizer-assisted strict pass is not mislabeled
 as verbatim model correctness.
+
+The captured v4 HS-001 output has a separately labeled post-hoc replay under the
+exact-duplicate rule. It is normalizer evidence only: the original v4 platform
+case remains a recorded failure, and its metrics must not be rewritten.
 
 ## Extraction scoring
 

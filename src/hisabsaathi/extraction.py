@@ -46,15 +46,18 @@ _SPAN_KEYS = {"start", "end", "text"}
 
 
 def normalize_unique_source_spans(raw: str, source_text: str) -> str:
-    """Repair only offsets for exact, uniquely occurring model-quoted evidence.
+    """Apply the bounded, evidence-preserving extraction repairs.
 
     Character counting is not a semantic inference task. When Gemma copied an
     exact quote but miscounted its offsets, resolve that quote deterministically.
     Missing/paraphrased text and ambiguous repeated quotes remain untouched so
-    the strict parser rejects them.
+    the strict parser rejects them. A stock-shaped object misplaced in the
+    transaction array is removed only when an exact counterpart already exists
+    in the stock array; no record is moved or reinterpreted.
     """
 
     data = parse_strict_json_object(raw)
+    _drop_exact_duplicate_stock_shaped_transactions(data)
     for collection in (
         "transactions",
         "stock",
@@ -114,6 +117,45 @@ def normalize_unique_source_spans(raw: str, source_text: str) -> str:
                 span["end"] = starts[0] + len(quote)
     _normalize_bounded_transaction_enums(data, source_text)
     return canonical_json(data)
+
+
+def _drop_exact_duplicate_stock_shaped_transactions(data: dict[str, Any]) -> None:
+    """Drop only exact duplicate stock facts misplaced under transactions.
+
+    The malformed object must contain exactly the stock schema plus
+    ``kind='stock'``. Its item, quantity, unit, state, and source span must be
+    JSON-equal to a strict stock object already present in ``stock``. IDs are
+    deliberately excluded from the equality check because the two copies may
+    have different record IDs. Anything less exact remains for strict parsing
+    to reject.
+    """
+
+    transactions = data.get("transactions")
+    stock = data.get("stock")
+    if not isinstance(transactions, list) or not isinstance(stock, list):
+        return
+
+    strict_stock = [
+        record
+        for record in stock
+        if isinstance(record, dict) and set(record) == _STOCK_KEYS
+    ]
+    stock_shaped_keys = _STOCK_KEYS | {"kind"}
+    comparison_keys = _STOCK_KEYS - {"id"}
+
+    data["transactions"] = [
+        record
+        for record in transactions
+        if not (
+            isinstance(record, dict)
+            and set(record) == stock_shaped_keys
+            and record.get("kind") == "stock"
+            and any(
+                all(record[key] == counterpart[key] for key in comparison_keys)
+                for counterpart in strict_stock
+            )
+        )
+    ]
 
 
 def _normalize_bounded_transaction_enums(

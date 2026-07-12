@@ -2,7 +2,12 @@ import json
 
 import pytest
 
-from hisabsaathi import GroundingError, SchemaValidationError, parse_extraction
+from hisabsaathi import (
+    GroundingError,
+    SchemaValidationError,
+    calculate_ledger,
+    parse_extraction,
+)
 from hisabsaathi.extraction import normalize_unique_source_spans
 
 from .builders import NOTE, cloned, extraction_dict, extraction_json, span
@@ -180,6 +185,180 @@ def test_normalizes_bounded_channel_kind_swap_and_credit_sale() -> None:
         ("sale", "upi"),
         ("sale", "credit"),
     ]
+
+
+def test_drops_exact_stock_shaped_transaction_copies_and_replays_kaggle_hs001() -> None:
+    source = (
+        "Closing note: cash sales Rs 2,400; UPI sales Rs 1,650. "
+        "Paid Rs 300 cash for delivery. Rice: 3 bags left, marked low. "
+        "Soap: 18 bars left."
+    )
+    captured = {
+        "schema_version": "1.0",
+        "business_date": None,
+        "language_mode": "en",
+        "transactions": [
+            {
+                "id": "TX-001",
+                "kind": "sale",
+                "channel": "cash",
+                "amount_inr": "2400.00",
+                "note": "cash sales",
+                "source_span": {"start": 26, "end": 47},
+            },
+            {
+                "id": "TX-002",
+                "kind": "sale",
+                "channel": "upi",
+                "amount_inr": "1650.00",
+                "note": "UPI sales",
+                "source_span": {"start": 58, "end": 71},
+            },
+            {
+                "id": "TX-003",
+                "kind": "expense",
+                "channel": "cash",
+                "amount_inr": "300.00",
+                "note": "Paid Rs 300 cash for delivery",
+                "source_span": {"start": 76, "end": 103},
+            },
+            {
+                "id": "TX-004",
+                "kind": "stock",
+                "item": "Rice",
+                "quantity": "3.0",
+                "unit": None,
+                "state": "remaining",
+                "source_span": {"start": 113, "end": 120},
+            },
+            {
+                "id": "TX-005",
+                "kind": "stock",
+                "item": "Soap",
+                "quantity": "18.0",
+                "unit": None,
+                "state": "remaining",
+                "source_span": {"start": 126, "end": 133},
+            },
+        ],
+        "stock": [
+            {
+                "id": "ST-001",
+                "item": "Rice",
+                "quantity": "3.0",
+                "unit": None,
+                "state": "remaining",
+                "source_span": {"start": 113, "end": 120},
+            },
+            {
+                "id": "ST-002",
+                "item": "Soap",
+                "quantity": "18.0",
+                "unit": None,
+                "state": "remaining",
+                "source_span": {"start": 126, "end": 133},
+            },
+        ],
+        "credit_entries": [],
+        "ambiguities": [],
+        "ignored_instructions": [],
+    }
+
+    extraction = parse_extraction(
+        normalize_unique_source_spans(dump(captured), source), source
+    )
+    ledger = calculate_ledger(extraction)
+
+    assert [record.id for record in extraction.transactions] == [
+        "TX-001",
+        "TX-002",
+        "TX-003",
+    ]
+    assert [record.id for record in extraction.stock] == ["ST-001", "ST-002"]
+    assert [record.unit for record in extraction.stock] == ["bags", "bars"]
+    assert ledger.cash_sales_inr == 2400
+    assert ledger.upi_sales_inr == 1650
+    assert ledger.expenses_inr == 300
+    assert ledger.gross_sales_inr == 4050
+    assert ledger.operating_balance_inr == 3750
+    assert all(ledger.arithmetic_checks.values())
+
+
+@pytest.mark.parametrize(
+    "field,replacement",
+    [
+        ("kind", "inventory"),
+        ("item", "Flour"),
+        ("quantity", "4"),
+        ("unit", "sacks"),
+        ("state", "received"),
+        ("source_span", {"start": 0, "end": 1, "text": "R"}),
+    ],
+)
+def test_does_not_drop_nonexact_stock_shaped_transaction(
+    field: str, replacement: object
+) -> None:
+    source = "Rice 3 bags left"
+    stock = {
+        "id": "s1",
+        "item": "Rice",
+        "quantity": "3",
+        "unit": "bags",
+        "state": "remaining",
+        "source_span": {"start": 0, "end": len(source), "text": source},
+    }
+    misplaced = {**stock, "id": "t1", "kind": "stock"}
+    misplaced[field] = replacement
+    value = {
+        "schema_version": "1.0",
+        "business_date": None,
+        "language_mode": "en",
+        "transactions": [misplaced],
+        "stock": [stock],
+        "credit_entries": [],
+        "ambiguities": [],
+        "ignored_instructions": [],
+    }
+
+    normalized = normalize_unique_source_spans(dump(value), source)
+    assert len(json.loads(normalized)["transactions"]) == 1
+    with pytest.raises(SchemaValidationError, match=r"transactions\[0\] keys mismatch"):
+        parse_extraction(normalized, source)
+
+
+@pytest.mark.parametrize("shape_change", ["missing_key", "extra_key", "loose_counterpart"])
+def test_does_not_drop_stock_copy_without_both_strict_shapes(shape_change: str) -> None:
+    source = "Rice 3 bags left"
+    stock = {
+        "id": "s1",
+        "item": "Rice",
+        "quantity": "3",
+        "unit": "bags",
+        "state": "remaining",
+        "source_span": {"start": 0, "end": len(source), "text": source},
+    }
+    misplaced = {**stock, "id": "t1", "kind": "stock"}
+    if shape_change == "missing_key":
+        del misplaced["unit"]
+    elif shape_change == "extra_key":
+        misplaced["note"] = "do not infer"
+    else:
+        stock["extra"] = "not a strict stock record"
+    value = {
+        "schema_version": "1.0",
+        "business_date": None,
+        "language_mode": "en",
+        "transactions": [misplaced],
+        "stock": [stock],
+        "credit_entries": [],
+        "ambiguities": [],
+        "ignored_instructions": [],
+    }
+
+    normalized = normalize_unique_source_spans(dump(value), source)
+    assert len(json.loads(normalized)["transactions"]) == 1
+    with pytest.raises(SchemaValidationError):
+        parse_extraction(normalized, source)
 
 
 def test_does_not_guess_between_repeated_evidence_quotes() -> None:

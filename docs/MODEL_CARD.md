@@ -48,10 +48,12 @@ Kaggle or full semantic-gold result.
 
 Each model stage remains single-pass. The runner isolates one balanced JSON
 object, and generation events retain that pre-normalization runner JSON. A
-deterministic extraction pass may repair only unique literal evidence: exact
-quote offsets, one same-value numeric literal, a simple adjacent English stock
-unit, or bounded transaction enums supported by a matching credit direction or
-explicit local cue. A deterministic action pass may derive numeric references
+deterministic extraction pass may remove only a duplicate stock-shaped
+transaction backed by an already-present strict stock record, or repair unique
+literal evidence: exact quote offsets, one same-value numeric literal, a simple
+adjacent English stock unit, or bounded transaction enums supported by a
+matching credit direction or explicit local cue. The duplicate must match every
+stock field except `id`; near-matches remain failures. A deterministic action pass may derive numeric references
 only from already cited facts, drop cards with absent/unknown facts, and strip
 recognized visible machine references.
 
@@ -93,7 +95,8 @@ meanings remain failures or unknowns.
   semantic misclassification.
 - Source grounding cannot stop an instruction-sourced number from being
   misclassified as a transaction, or detect a phrase Gemma omits entirely.
-- The bounded normalizer can repair representation defects, not semantic
+- The bounded normalizer can remove an exact redundant copy or repair
+  representation defects, not semantic
   omissions, ambiguous evidence, or paraphrases.
 - Localized prose can be unnatural or mix scripts.
 - Requested output language is prompt-constrained but not deterministically

@@ -1,0 +1,76 @@
+{
+  "case_id": "HS-001",
+  "dropped_transaction_ids": [
+    "TX-004",
+    "TX-005"
+  ],
+  "generation_event_recorded_json_sha256": "3733d71fefe9abe79078f90b01e8c99d6f34e69ef818b55b255723cdbd505e85",
+  "ledger": {
+    "arithmetic_checks": {
+      "expenses_equals_channels": true,
+      "gross_sales_equals_channels": true,
+      "net_cash_equals_known_cash_flows": true,
+      "operating_balance_equals_sales_less_outflows": true,
+      "purchases_equals_channels": true
+    },
+    "cash_expenses_inr": "300",
+    "cash_purchases_inr": "0",
+    "cash_sales_inr": "2400",
+    "credit_expenses_inr": "0",
+    "credit_purchases_inr": "0",
+    "credit_sales_inr": "0",
+    "expenses_inr": "300",
+    "gross_sales_inr": "4050",
+    "known_customer_credit_inr": "0",
+    "known_shop_credit_inr": "0",
+    "low_stock_items": [],
+    "net_cash_change_inr": "2100",
+    "operating_balance_inr": "3750",
+    "purchases_inr": "0",
+    "recorded_receipts_inr": "4050",
+    "reorder_notes": [],
+    "stock_notes": [
+      {
+        "fact_id": "ST-001",
+        "item": "Rice",
+        "quantity": "3",
+        "state": "remaining",
+        "unit": "bags"
+      },
+      {
+        "fact_id": "ST-002",
+        "item": "Soap",
+        "quantity": "18",
+        "state": "remaining",
+        "unit": "bars"
+      }
+    ],
+    "unknown_channel_expenses_inr": "0",
+    "unknown_channel_purchases_inr": "0",
+    "unknown_channel_sales_inr": "0",
+    "unknowns": [],
+    "upi_expenses_inr": "0",
+    "upi_purchases_inr": "0",
+    "upi_sales_inr": "1650"
+  },
+  "limitations": [
+    "This is a deterministic local replay of captured Kaggle output, not a new Kaggle execution.",
+    "The replay changes the platform v4 case failure into a post-hoc normalizer-assisted strict pass; it must not rewrite the original v4 metrics.",
+    "The model still classified Rice as remaining rather than reorder_requested despite the source saying marked low."
+  ],
+  "model_source": "google/gemma-3/transformers/gemma-3-4b-it/1",
+  "post_normalization_json_sha256": "dff090d25bb7ac537093f6680fb5a62768d792567cce49bc68d6aec04116bdf9",
+  "pre_normalization_json_sha256": "3733d71fefe9abe79078f90b01e8c99d6f34e69ef818b55b255723cdbd505e85",
+  "receipt_version": "1.0",
+  "retained_stock_ids": [
+    "ST-001",
+    "ST-002"
+  ],
+  "retained_transaction_ids": [
+    "TX-001",
+    "TX-002",
+    "TX-003"
+  ],
+  "source": "downloaded Kaggle v4 generation event replayed locally; no new model call",
+  "strict_parse_status": "passed"
+}

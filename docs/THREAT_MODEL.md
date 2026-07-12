@@ -72,9 +72,12 @@ Controls:
 ### Deterministic normalizer overreach
 
 The normalizer is intentionally single-pass and has no model, fixture, or gold
-access. It may repair only a unique exact quote or equal numeric literal, a
-simple adjacent English stock unit, and bounded transaction enums supported by
-a same-amount credit direction or explicit local cue. Action references may be
+access. It may first drop a transaction-array object only if it has exactly the
+stock keys plus `kind="stock"` and every stock field except `id` equals a strict
+stock record already present before any other repair. It may then repair only a
+unique exact quote or equal numeric literal, a simple adjacent English stock
+unit, and bounded transaction enums supported by a same-amount credit direction
+or explicit local cue. Action references may be
 derived only from facts already cited by that card; cards with absent/unknown
 facts are dropped, and recognized visible machine references are stripped.
 

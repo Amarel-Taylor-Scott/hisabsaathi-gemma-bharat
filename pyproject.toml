@@ -14,6 +14,7 @@ authors = [{name = "HisabSaathi contributors"}]
 [project.optional-dependencies]
 dev = ["pytest>=8"]
 kaggle = ["torch", "transformers>=4.50", "accelerate", "pillow", "sentencepiece"]
+media = ["edge-tts>=7.2", "moviepy>=2.1", "pillow>=11"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]

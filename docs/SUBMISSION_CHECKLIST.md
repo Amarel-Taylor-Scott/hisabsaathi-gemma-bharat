@@ -32,7 +32,8 @@ buffer. Saving a draft is not submission.
 
 ## Code and notebook
 
-- [ ] Public repository is non-empty and accessible while logged out.
+- [x] Public repository is non-empty and accessible while logged out:
+  `https://github.com/Amarel-Taylor-Scott/hisabsaathi-gemma-bharat`.
 - [x] MIT `LICENSE` present.
 - [x] Setup and reproduction commands tested from a clean environment.
 - [ ] Public Kaggle notebook is attached in Project Files.

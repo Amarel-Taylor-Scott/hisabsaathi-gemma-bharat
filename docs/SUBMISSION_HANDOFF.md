@@ -25,11 +25,13 @@ checks (29/33 for HS-001 and 29/33 for HS-003).
 - Rules: https://www.kaggle.com/competitions/gemma-for-bharat-gd-go-c-jis-university-2026/rules
 - Kaggle notebook: https://www.kaggle.com/code/taylorsamarel/hisabsaathi-grounded-mixed-language-kirana-ledger
 - Public source dataset: https://www.kaggle.com/datasets/taylorsamarel/hisabsaathi-source-build-window
+- Public repository: https://github.com/Amarel-Taylor-Scott/hisabsaathi-gemma-bharat
+- Draft publication PR: https://github.com/Amarel-Taylor-Scott/hisabsaathi-gemma-bharat/pull/1
 - Gemma 3 model card: https://ai.google.dev/gemma/docs/core/model_card_3
 
-The GitHub repository and YouTube video URLs do not exist in the verified
-handoff state. Do not invent them; add them only after publishing and checking
-logged-out access.
+The public repository was verified without GitHub authentication, and its
+remote README hash matched the local submission branch. The YouTube video URL
+does not yet exist in the verified handoff state; do not invent it.
 
 ## Submission assets
 
@@ -93,9 +95,8 @@ and does not rewrite v4.
 
 1. Confirm that the participant satisfies the competition's student-eligibility
    requirement and that the team/rules declarations are accurate.
-2. Create and publish the GitHub repository under the intended owner, push the
-   reviewed project, verify it while logged out, and insert that real URL into
-   the writeup and Kaggle Project Link field.
+2. Use the verified public repository URL above in the Kaggle Project Link
+   field.
 3. Make the Kaggle notebook public, attach it to the Writeup, and verify the v5
    output is visible while logged out.
 4. Upload `artifacts/media/hisabsaathi-demo.mp4` to YouTube as public or

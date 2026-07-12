@@ -186,6 +186,7 @@ domain review.
 - [Gemma 3 model card](https://ai.google.dev/gemma/docs/core/model_card_3)
 - [Kaggle notebook](https://www.kaggle.com/code/taylorsamarel/hisabsaathi-grounded-mixed-language-kirana-ledger)
 - [Public source dataset](https://www.kaggle.com/datasets/taylorsamarel/hisabsaathi-source-build-window)
+- [Public repository](https://github.com/Amarel-Taylor-Scott/hisabsaathi-gemma-bharat)
 
-The repository and YouTube URLs must be inserted only after their public
-visibility is verified.
+The YouTube URL must be inserted only after its public or unlisted visibility
+and logged-out playback are verified.

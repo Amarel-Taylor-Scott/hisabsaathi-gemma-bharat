@@ -26,6 +26,7 @@ checks (29/33 for HS-001 and 29/33 for HS-003).
 - Kaggle notebook: https://www.kaggle.com/code/taylorsamarel/hisabsaathi-grounded-mixed-language-kirana-ledger
 - Public source dataset: https://www.kaggle.com/datasets/taylorsamarel/hisabsaathi-source-build-window
 - Public repository: https://github.com/Amarel-Taylor-Scott/hisabsaathi-gemma-bharat
+- Public live demo: https://amarel-taylor-scott.github.io/hisabsaathi-gemma-bharat/
 - Draft publication PR: https://github.com/Amarel-Taylor-Scott/hisabsaathi-gemma-bharat/pull/1
 - Gemma 3 model card: https://ai.google.dev/gemma/docs/core/model_card_3
 
@@ -48,6 +49,7 @@ All paths are relative to the project root unless an absolute path is shown.
   `artifacts/media/slides/04-banglish.png`, and
   `artifacts/media/slides/05-ordinary.png`
 - Captions: `artifacts/media/captions.srt`
+- Paste-ready YouTube metadata: `docs/YOUTUBE_UPLOAD.md`
 - Media manifest: `artifacts/media/media_manifest.json`
 - Kaggle v5 evidence packet: `artifacts/kaggle/v5/`
 - Platform receipt: `artifacts/receipts/kaggle_push_v5.json`
@@ -95,8 +97,8 @@ and does not rewrite v4.
 
 1. Student eligibility was confirmed by the participant on 2026-07-12. Recheck
    that the remaining team/rules declarations are accurate before submission.
-2. Use the verified public repository URL above in the Kaggle Project Link
-   field.
+2. Use the verified public live-demo URL above in the Kaggle Project Link field;
+   keep the public repository URL in the writeup.
 3. Make the Kaggle notebook public, attach it to the Writeup, and verify the v5
    output is visible while logged out.
 4. Upload `artifacts/media/hisabsaathi-demo.mp4` to YouTube as public or

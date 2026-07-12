@@ -1,5 +1,8 @@
 # HisabSaathi
 
+**Live receipt-bound demo:**
+https://amarel-taylor-scott.github.io/hisabsaathi-gemma-bharat/
+
 HisabSaathi is a privacy-minded daily-note compiler for a small Kolkata kirana
 shop. The owner can write one messy closing note in Bangla script, Banglish,
 Hinglish, English, or a mixture of them. Gemma extracts the intended ledger

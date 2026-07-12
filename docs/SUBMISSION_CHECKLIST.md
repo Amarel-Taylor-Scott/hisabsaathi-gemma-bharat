@@ -66,7 +66,8 @@ buffer. Saving a draft is not submission.
 
 ## Final publication
 
-- [ ] Public project link requires no login or paywall.
+- [x] Public live-demo project link requires no login or paywall:
+  `https://amarel-taylor-scott.github.io/hisabsaathi-gemma-bharat/`.
 - [ ] Kaggle notebook visibility verified.
 - [ ] YouTube playback verified.
 - [ ] Kaggle Writeup **Submit** button pressed.

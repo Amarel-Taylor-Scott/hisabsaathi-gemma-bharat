@@ -1,0 +1,37 @@
+# hisabsaathi-gemma-bharat
+
+> Gemma 3 4B assistant that compiles mixed-language kirana closing notes into checked ledgers and grounded action cards. HisabSaathi is a privacy-minded daily-note compiler for a small Kolkata kirana shop.
+
+## Start here
+
+- [README](https://github.com/Amarel-Taylor-Scott/hisabsaathi-gemma-bharat/blob/agent/hisabsaathi-submission/README.md): what it is and how to use it
+
+## On the front page
+
+- [Why this problem](https://github.com/Amarel-Taylor-Scott/hisabsaathi-gemma-bharat/blob/agent/hisabsaathi-submission/README.md#why-this-problem): A kirana closing note often mixes payment rails and languages in the same line:
+- [Intended flow](https://github.com/Amarel-Taylor-Scott/hisabsaathi-gemma-bharat/blob/agent/hisabsaathi-submission/README.md#intended-flow): Gemma is the primary inference engine. Without Gemma, the system cannot map free-form code-switched language into ledger semantics or render the localized action card.
+- [Deterministic normalization boundary](https://github.com/Amarel-Taylor-Scott/hisabsaathi-gemma-bharat/blob/agent/hisabsaathi-submission/README.md#deterministic-normalization-boundary): HisabSaathi performs one bounded, deterministic post-processing pass after each Gemma generation; it does not call the model again.
+- [Model choice](https://github.com/Amarel-Taylor-Scott/hisabsaathi-gemma-bharat/blob/agent/hisabsaathi-submission/README.md#model-choice): The executed target is the official Kaggle model attachment google/gemma-3/transformers/gemma-3-4b-it/1, loaded as Gemma3ForConditionalGeneration on offline Kaggle CPU with
+- [Reproduce the code](https://github.com/Amarel-Taylor-Scott/hisabsaathi-gemma-bharat/blob/agent/hisabsaathi-submission/README.md#reproduce-the-code): Python 3.10 or newer is required. The deterministic core and all contract tests run without model weights:
+- [Evaluation assets](https://github.com/Amarel-Taylor-Scott/hisabsaathi-gemma-bharat/blob/agent/hisabsaathi-submission/README.md#evaluation-assets): evaluation/fixtures.json defines twelve synthetic, non-PII notes covering:
+
+## Parts
+
+- [src/hisabsaathi/__init__.py](https://github.com/Amarel-Taylor-Scott/hisabsaathi-gemma-bharat/blob/agent/hisabsaathi-submission/src/hisabsaathi/__init__.py): HisabSaathi: grounded Gemma note compilation and deterministic accounting. File src/hisabsaathi/__init__.py.
+- [actions.py](https://github.com/Amarel-Taylor-Scott/hisabsaathi-gemma-bharat/blob/agent/hisabsaathi-submission/src/hisabsaathi/actions.py): Action-card schema validation and numeric invention prevention. File src/hisabsaathi/actions.py.
+- [errors.py](https://github.com/Amarel-Taylor-Scott/hisabsaathi-gemma-bharat/blob/agent/hisabsaathi-submission/src/hisabsaathi/errors.py): Domain errors for the HisabSaathi compilation pipeline. File src/hisabsaathi/errors.py.
+- [extraction.py](https://github.com/Amarel-Taylor-Scott/hisabsaathi-gemma-bharat/blob/agent/hisabsaathi-submission/src/hisabsaathi/extraction.py): Strict extraction schema and source-grounding validation. File src/hisabsaathi/extraction.py.
+- [jsonio.py](https://github.com/Amarel-Taylor-Scott/hisabsaathi-gemma-bharat/blob/agent/hisabsaathi-submission/src/hisabsaathi/jsonio.py): Strict model-JSON parsing and deterministic JSON serialization. File src/hisabsaathi/jsonio.py.
+- [ledger.py](https://github.com/Amarel-Taylor-Scott/hisabsaathi-gemma-bharat/blob/agent/hisabsaathi-submission/src/hisabsaathi/ledger.py): Deterministic Decimal accounting over a validated extraction. File src/hisabsaathi/ledger.py.
+- [models.py](https://github.com/Amarel-Taylor-Scott/hisabsaathi-gemma-bharat/blob/agent/hisabsaathi-submission/src/hisabsaathi/models.py): Immutable domain models used across extraction, accounting, and receipts. File src/hisabsaathi/models.py.
+- [pipeline.py](https://github.com/Amarel-Taylor-Scott/hisabsaathi-gemma-bharat/blob/agent/hisabsaathi-submission/src/hisabsaathi/pipeline.py): End-to-end note compilation with mandatory Gemma inference. File src/hisabsaathi/pipeline.py.
+
+## Papers and notebooks
+
+- [hisabsaathi_kaggle.ipynb](https://github.com/Amarel-Taylor-Scott/hisabsaathi-gemma-bharat/blob/agent/hisabsaathi-submission/kaggle/hisabsaathi_kaggle.ipynb): The file kaggle/hisabsaathi_kaggle.ipynb of hisabsaathi-gemma-bharat. Notebook: hisabsaathi kaggle.
+- [hisabsaathi_kaggle.ipynb](https://github.com/Amarel-Taylor-Scott/hisabsaathi-gemma-bharat/blob/agent/hisabsaathi-submission/notebook/hisabsaathi_kaggle.ipynb): The file notebook/hisabsaathi_kaggle.ipynb of hisabsaathi-gemma-bharat. Notebook: hisabsaathi kaggle.
+
+## As data
+
+- [graph/items.jsonl](https://github.com/Amarel-Taylor-Scott/hisabsaathi-gemma-bharat/blob/agent/hisabsaathi-submission/graph/items.jsonl): everything above, one JSON object a line
+- [graph/connections.jsonl](https://github.com/Amarel-Taylor-Scott/hisabsaathi-gemma-bharat/blob/agent/hisabsaathi-submission/graph/connections.jsonl): what belongs to what
